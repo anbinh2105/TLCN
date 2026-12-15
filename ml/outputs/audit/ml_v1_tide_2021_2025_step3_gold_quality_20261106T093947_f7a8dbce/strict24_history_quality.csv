@@ -1,0 +1,13 @@
+target_year,horizon_hours,target_valid,history_hours,cutoff_rule,all24_water_level_valid,all24_water_level_and_tide_valid,water_level_coverage_pct
+2021,1,4760,24,target_time - horizon - 1h,4490,4472,94.3277
+2021,3,4760,24,target_time - horizon - 1h,4479,4461,94.0966
+2021,6,4760,24,target_time - horizon - 1h,4464,4446,93.7815
+2022,1,8751,24,target_time - horizon - 1h,8677,8677,99.1544
+2022,3,8751,24,target_time - horizon - 1h,8675,8675,99.1315
+2022,6,8751,24,target_time - horizon - 1h,8673,8673,99.1087
+2023,1,8623,24,target_time - horizon - 1h,8573,8573,99.4202
+2023,3,8623,24,target_time - horizon - 1h,8571,8571,99.397
+2023,6,8623,24,target_time - horizon - 1h,8568,8568,99.3622
+2024,1,8512,24,target_time - horizon - 1h,4397,4397,51.6565
+2024,3,8512,24,target_time - horizon - 1h,4403,4403,51.727
+2024,6,8512,24,target_time - horizon - 1h,4397,4397,51.6565

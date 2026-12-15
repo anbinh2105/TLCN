@@ -1,0 +1,155 @@
+# Technical execution contract, not an experiment-results report.
+schema_version: 1
+protocol_id: ml_v1_tabular_temporal_v1
+experiment_id: ml_v1_tide_2021_2025
+status: confirmed_pending_resource_pilot
+seed: 42
+feature_manifest: ml/reports/feature_selection/selected_features.yaml
+split_manifest_sha256: 9ea34b2fdc6b32437585859c81ad6db5bbd6df6dab5381f5e65c213508d32cf0
+scope:
+  target_years: [2021, 2022, 2023]
+  horizons: [1, 3, 6]
+  feature_sets: [minimal, core, extended]
+  assignment: target_time
+  timezone: Asia/Ho_Chi_Minh
+  stored_clock: business_wall_clock_no_additional_utc_conversion
+folds:
+  - id: fold_1
+    fit_start: '2021-01-01'
+    fit_end: '2022-01-01'
+    tune_start: '2022-01-01'
+    tune_end: '2023-01-01'
+  - id: fold_2
+    fit_start: '2021-01-01'
+    fit_end: '2023-01-01'
+    tune_start: '2023-01-01'
+    tune_end: '2024-01-01'
+boundary:
+  intervals: half_open
+  purge_fit_tail_hours: horizon
+  effective_fit_end: tune_start_minus_horizon_hours_exclusive
+  rationale: Every fitted label must be available by the earliest nominal tune origin minus 1h.
+  tune_embargo_hours: 0
+  history_overlap: permitted_for_past_observations_only
+  audit_removed_keys_and_count: true
+preprocessing:
+  source: authenticated_pinned_train_split_only
+  official_full_train_states_in_cv: prohibited
+  median: exact_train_fold_only
+  indicators: selective_null_nan_train_fold_only_manifest_order
+  scaling: train_fold_numeric_only_svr_mlp
+  indicators_scaled: false
+  all_missing_or_infinity: fail_closed
+  state_storage: memory_only
+  dimensions: dynamic_per_fold_not_official_14_26_40
+algorithms:
+  random_forest:
+    seed: 42
+    fixed: {maxBins: 32, featureSubsetStrategy: sqrt, subsamplingRate: 1.0, minInstancesPerNode: 5}
+    candidates:
+      - {id: rf_small, parameters: {numTrees: 100, maxDepth: 6}}
+      - {id: rf_medium, parameters: {numTrees: 150, maxDepth: 10}}
+    rationale: Shallow regularized forest versus moderately deeper capacity; cap tree count and bins for memory.
+  xgboost:
+    seed: 42
+    fixed: {objective: 'reg:squarederror', n_jobs: 2, tree_method: hist}
+    candidates:
+      - {id: xgb_small, parameters: {n_estimators: 200, max_depth: 3, learning_rate: 0.05, subsample: 1.0, colsample_bytree: 1.0, reg_lambda: 1.0}}
+      - {id: xgb_regularized, parameters: {n_estimators: 300, max_depth: 5, learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 5.0}}
+    rationale: Two modest histogram boosting panels; deeper panel has slower learning, sampling and stronger regularization.
+    device: cpu
+    early_stopping: disabled_no_eval_set
+  svr:
+    seed: null
+    fixed: {kernel: rbf, gamma: scale, cache_size: 256, max_iter: 100000, tol: 0.001}
+    candidates:
+      - {id: svr_regularized, parameters: {C: 1.0, epsilon: 0.05}}
+      - {id: svr_flexible, parameters: {C: 10.0, epsilon: 0.1}}
+    rationale: Compare stronger versus weaker regularization with two epsilon tubes in original target units; no target scaling.
+  mlp:
+    seed: 42
+    fixed: {activation: relu, solver: adam, learning_rate_init: 0.001, max_iter: 2000, tol: 0.0001, early_stopping: false, shuffle: false, n_iter_no_change: 40}
+    candidates:
+      - {id: mlp_small, parameters: {hidden_layer_sizes: [32], alpha: 0.001}}
+      - {id: mlp_regularized, parameters: {hidden_layer_sizes: [64, 32], alpha: 0.01}}
+    rationale: Compact one-layer versus regularized two-layer network; no internal random validation split.
+selection:
+  within: algorithm_feature_set_horizon
+  primary: mean_fold_rmse
+  fold_weighting: equal
+  secondary: mean_fold_mae
+  reference: r2
+  rmse_tie_absolute_tolerance: 0.0001
+  mae_tie_absolute_tolerance: 0.0001
+  final_tie_break: declared_candidate_order_then_id
+  required_coverage: 1.0
+  cohort: identical_key_and_target_digest_per_fold_across_candidates
+  require_success_all_folds: true
+  convergence_warning_or_nonzero_fit_status: ineligible
+  timeout_oom_all_null_nonfinite_or_partial_prediction: ineligible
+  both_candidates_failed: block_cell_do_not_remove_algorithm
+  automatic_retry_or_parameter_changes: prohibited
+resources:
+  image: tlcn-ml-xgboost-v1:latest
+  image_id: sha256:e58aa0a0ffe771fb8d6d0e030ec2bffc4a9033b1a82f2c54cc6b96a5aedacecc
+  concurrency: 1
+  cpu_limit: 2
+  memory_limit_mib: 2048
+  spark_master: 'local[2]'
+  spark_driver_memory: 1g
+  spark_session_timezone: UTC
+  omp_threads: 2
+  blas_threads: 2
+  gpu: prohibited
+  per_fit_wall_seconds: 1800
+  timeout_enforcement: isolated_process_gnu_timeout
+  timeout_argv_prefix: [/usr/bin/timeout, '--signal=TERM', '--kill-after=30s', '1800', /opt/ml-venv/bin/python]
+  timeout_or_oom: fail_no_auto_retry
+  automatic_docker_resource_increase: prohibited
+pilot:
+  required_before_full_cv: true
+  fold: fold_1
+  feature_set: minimal
+  horizon: 1
+  fit_prefix_rows_max: 2048
+  tune_prefix_rows_max: 1024
+  estimator_fits: 8
+  preprocessing_fit_on_prefix_only: true
+  scores_eligible_for_selection: false
+  pass: all_eight_converged_full_coverage_no_timeout_or_oom_roundtrip_and_keys_valid
+  failure: stop_and_revise_protocol_in_separate_authorized_step
+budget:
+  cv_preprocessing_states: 18
+  cv_estimator_fits: 144
+  final_train_fits: 36
+  total_excluding_pilot: 180
+  worst_case_cv_fit_hours_at_timeout: 72
+  full_budget_runtime_verified: false
+final_training:
+  hyperparameters_from: train_temporal_cv_only
+  estimator_fit: full_train_2021_2023
+  preprocessing: existing_official_v2_correct_feature_set_horizon
+  validation_2024: predict_and_model_feature_set_selection_only
+  baseline_comparison: same_keys_paired_common
+  boundary_guard: latest_fit_target_must_not_exceed_earliest_evaluated_origin_minus_1h
+  boundary_violation: block_before_final_fit_no_silent_validation_row_drop_or_state_refit
+  boundary_resolution: separate_explicit_decision_before_final_training_if_violation_found
+  train_plus_validation_refit: prohibited_pending_separate_locked_protocol
+  test_2025: locked
+reproducibility:
+  record: [protocol_id, protocol_sha256, experiment_id, algorithm, feature_set, horizon, candidate_id, hyperparameters, seed, fold_boundaries, purge_keys_and_count, cohort_digest, selection_metrics, runtime_versions, split_manifest_sha256, config_sha256, feature_manifest_sha256, implementation_sha256, preprocessing_policy]
+  exact_determinism: not_guaranteed_across_spark_backend_hardware_versions
+limitations:
+  - Fixed features were selected on all Train 2021-2023; CV scores are conditional on that manifest, not unbiased nested feature-selection estimates.
+  - Water Level and Tide available_at and daily discharge publication times are not verified; source timestamps support hindcast assumptions only.
+  - Previously exposed Test 2025 remains locked and is not a pristine unseen holdout.
+  - Pilot must verify SVR quadratic-cost risk, MLP convergence and memory before the full budget is authorized.
+  - Early Validation origins can fall in 2023; full-Train fit must pass the boundary guard before claiming an availability-safe evaluation on the complete cohort.
+precedence:
+  tuning: This versioned protocol supersedes experiment.yaml pending tuning and Validation-hyperparameter descriptions for tabular algorithms only.
+  preprocessing: Approved median/selective-indicator policy supersedes historical XGBoost-native-NaN placeholders; experiment.yaml remains unchanged.
+  execution_ready: remains_false
+references:
+  - https://scikit-learn.org/1.8/modules/generated/sklearn.svm.SVR.html
+  - https://scikit-learn.org/1.8/modules/generated/sklearn.neural_network.MLPRegressor.html
+  - https://xgboost.readthedocs.io/en/stable/parameter.html

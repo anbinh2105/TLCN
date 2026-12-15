@@ -1,0 +1,907 @@
+{
+  "spark_version": "4.1.1",
+  "timestamp_policy": "Use exported feature timestamps as-is; no timezone conversion.",
+  "timezone_convention": "Asia/Ho_Chi_Minh",
+  "outputs": {
+    "primary": {
+      "input_path": "/opt/project/ml/data/features/primary",
+      "input_rows": 220968,
+      "candidate_feature_count": 199,
+      "input_columns": 216,
+      "input_validation": {
+        "rows": 220968,
+        "duplicate_keys": 0,
+        "null_keys_or_times": 0,
+        "bad_time_order": 0,
+        "bad_target_alignment": 0,
+        "invalid_target_rows": 57513,
+        "target_valid_flag_inconsistencies": 0,
+        "bad_horizon": 0
+      },
+      "splits": {
+        "train": {
+          "1": {
+            "rows": 25886,
+            "min_target_time": "2022-01-01 00:00:00",
+            "max_target_time": "2024-12-31 23:00:00",
+            "min_forecast_origin": "2021-12-31 23:00:00",
+            "max_forecast_origin": "2024-12-31 22:00:00",
+            "target_years": [
+              2022,
+              2023,
+              2024
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 3.736897679569394,
+                "max_feature_missing_pct": 16.375647067913157,
+                "missing_cells": 46432,
+                "total_cells": 1242528
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 517720
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 3106320
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 129430
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 155316
+              }
+            },
+            "rows_with_any_feature_missing": 4352
+          },
+          "3": {
+            "rows": 25886,
+            "min_target_time": "2022-01-01 00:00:00",
+            "max_target_time": "2024-12-31 23:00:00",
+            "min_forecast_origin": "2021-12-31 21:00:00",
+            "max_forecast_origin": "2024-12-31 20:00:00",
+            "target_years": [
+              2022,
+              2023,
+              2024
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 3.7581446856730794,
+                "max_feature_missing_pct": 16.367920883875453,
+                "missing_cells": 46696,
+                "total_cells": 1242528
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 517720
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 3106320
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 129430
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 155316
+              }
+            },
+            "rows_with_any_feature_missing": 4364
+          },
+          "6": {
+            "rows": 25886,
+            "min_target_time": "2022-01-01 00:00:00",
+            "max_target_time": "2024-12-31 23:00:00",
+            "min_forecast_origin": "2021-12-31 18:00:00",
+            "max_forecast_origin": "2024-12-31 17:00:00",
+            "target_years": [
+              2022,
+              2023,
+              2024
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 3.7851863298050428,
+                "max_feature_missing_pct": 16.410414896082827,
+                "missing_cells": 47032,
+                "total_cells": 1242528
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 517720
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 3106320
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 129430
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 155316
+              }
+            },
+            "rows_with_any_feature_missing": 4370
+          }
+        },
+        "validation": {
+          "1": {
+            "rows": 8506,
+            "min_target_time": "2025-01-01 00:00:00",
+            "max_target_time": "2025-12-31 23:00:00",
+            "min_forecast_origin": "2024-12-31 23:00:00",
+            "max_forecast_origin": "2025-12-31 22:00:00",
+            "target_years": [
+              2025
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 5.613684458029625,
+                "max_feature_missing_pct": 23.136609452151422,
+                "missing_cells": 22920,
+                "total_cells": 408288
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170120
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1020720
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42530
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51036
+              }
+            },
+            "rows_with_any_feature_missing": 2161
+          },
+          "3": {
+            "rows": 8506,
+            "min_target_time": "2025-01-01 00:00:00",
+            "max_target_time": "2025-12-31 23:00:00",
+            "min_forecast_origin": "2024-12-31 21:00:00",
+            "max_forecast_origin": "2025-12-31 20:00:00",
+            "target_years": [
+              2025
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 5.693040206912767,
+                "max_feature_missing_pct": 23.26592993181284,
+                "missing_cells": 23244,
+                "total_cells": 408288
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170120
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1020720
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42530
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51036
+              }
+            },
+            "rows_with_any_feature_missing": 2173
+          },
+          "6": {
+            "rows": 8506,
+            "min_target_time": "2025-01-01 00:00:00",
+            "max_target_time": "2025-12-31 23:00:00",
+            "min_forecast_origin": "2024-12-31 18:00:00",
+            "max_forecast_origin": "2025-12-31 17:00:00",
+            "target_years": [
+              2025
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 5.753781644329493,
+                "max_feature_missing_pct": 23.37173759699036,
+                "missing_cells": 23492,
+                "total_cells": 408288
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170120
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1020720
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42530
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51036
+              }
+            },
+            "rows_with_any_feature_missing": 2183
+          }
+        },
+        "test": {
+          "1": {
+            "rows": 6132,
+            "min_target_time": "2026-01-01 00:00:00",
+            "max_target_time": "2026-09-18 15:00:00",
+            "min_forecast_origin": "2025-12-31 23:00:00",
+            "max_forecast_origin": "2026-09-18 14:00:00",
+            "target_years": [
+              2026
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 1.3535551206784084,
+                "max_feature_missing_pct": 4.761904761904762,
+                "missing_cells": 3984,
+                "total_cells": 294336
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.08480104370515329,
+                "max_feature_missing_pct": 0.1141552511415525,
+                "missing_cells": 104,
+                "total_cells": 122640
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.08480104370515328,
+                "max_feature_missing_pct": 0.1141552511415525,
+                "missing_cells": 624,
+                "total_cells": 735840
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 30660
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 36792
+              }
+            },
+            "rows_with_any_feature_missing": 434
+          },
+          "3": {
+            "rows": 6132,
+            "min_target_time": "2026-01-01 00:00:00",
+            "max_target_time": "2026-09-18 15:00:00",
+            "min_forecast_origin": "2025-12-31 21:00:00",
+            "max_forecast_origin": "2026-09-18 12:00:00",
+            "target_years": [
+              2026
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 1.431017612524462,
+                "max_feature_missing_pct": 4.8597521200260925,
+                "missing_cells": 4212,
+                "total_cells": 294336
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.05870841487279843,
+                "max_feature_missing_pct": 0.08153946510110893,
+                "missing_cells": 72,
+                "total_cells": 122640
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.05870841487279843,
+                "max_feature_missing_pct": 0.08153946510110893,
+                "missing_cells": 432,
+                "total_cells": 735840
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 30660
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 36792
+              }
+            },
+            "rows_with_any_feature_missing": 437
+          },
+          "6": {
+            "rows": 6132,
+            "min_target_time": "2026-01-01 00:00:00",
+            "max_target_time": "2026-09-18 15:00:00",
+            "min_forecast_origin": "2025-12-31 18:00:00",
+            "max_forecast_origin": "2026-09-18 09:00:00",
+            "target_years": [
+              2026
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 1.5465318547510327,
+                "max_feature_missing_pct": 5.006523157208089,
+                "missing_cells": 4552,
+                "total_cells": 294336
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.02201565557729941,
+                "max_feature_missing_pct": 0.03261578604044357,
+                "missing_cells": 27,
+                "total_cells": 122640
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.02201565557729941,
+                "max_feature_missing_pct": 0.03261578604044357,
+                "missing_cells": 162,
+                "total_cells": 735840
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 30660
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 36792
+              }
+            },
+            "rows_with_any_feature_missing": 443
+          }
+        }
+      },
+      "excluded_invalid_target_rows": 57513,
+      "valid_target_rows_outside_configured_splits": 41883
+    },
+    "tide_comparison": {
+      "input_path": "/opt/project/ml/data/features/tide_comparison",
+      "input_rows": 220968,
+      "candidate_feature_count": 223,
+      "input_columns": 240,
+      "input_validation": {
+        "rows": 220968,
+        "duplicate_keys": 0,
+        "null_keys_or_times": 0,
+        "bad_time_order": 0,
+        "bad_target_alignment": 0,
+        "invalid_target_rows": 57513,
+        "target_valid_flag_inconsistencies": 0,
+        "bad_horizon": 0
+      },
+      "splits": {
+        "train": {
+          "1": {
+            "rows": 17374,
+            "min_target_time": "2022-01-01 00:00:00",
+            "max_target_time": "2023-12-31 23:00:00",
+            "min_forecast_origin": "2021-12-31 23:00:00",
+            "max_forecast_origin": "2023-12-31 22:00:00",
+            "target_years": [
+              2022,
+              2023
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 0.23790338053029428,
+                "max_feature_missing_pct": 0.7137101415908829,
+                "missing_cells": 1984,
+                "total_cells": 833952
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 347480
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 2084880
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 86870
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 104244
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 416976
+              }
+            },
+            "rows_with_any_feature_missing": 194
+          },
+          "3": {
+            "rows": 17374,
+            "min_target_time": "2022-01-01 00:00:00",
+            "max_target_time": "2023-12-31 23:00:00",
+            "min_forecast_origin": "2021-12-31 21:00:00",
+            "max_forecast_origin": "2023-12-31 20:00:00",
+            "target_years": [
+              2022,
+              2023
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 0.25612984919995396,
+                "max_feature_missing_pct": 0.7367330493841372,
+                "missing_cells": 2136,
+                "total_cells": 833952
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 347480
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 2084880
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 86870
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 104244
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 416976
+              }
+            },
+            "rows_with_any_feature_missing": 198
+          },
+          "6": {
+            "rows": 17374,
+            "min_target_time": "2022-01-01 00:00:00",
+            "max_target_time": "2023-12-31 23:00:00",
+            "min_forecast_origin": "2021-12-31 18:00:00",
+            "max_forecast_origin": "2023-12-31 17:00:00",
+            "target_years": [
+              2022,
+              2023
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 0.2786731130808488,
+                "max_feature_missing_pct": 0.7655116841257051,
+                "missing_cells": 2324,
+                "total_cells": 833952
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 347480
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 2084880
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 86870
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 104244
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 416976
+              }
+            },
+            "rows_with_any_feature_missing": 203
+          }
+        },
+        "validation": {
+          "1": {
+            "rows": 8512,
+            "min_target_time": "2024-01-01 00:00:00",
+            "max_target_time": "2024-12-31 23:00:00",
+            "min_forecast_origin": "2023-12-31 23:00:00",
+            "max_forecast_origin": "2024-12-31 22:00:00",
+            "target_years": [
+              2024
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 10.878759398496241,
+                "max_feature_missing_pct": 48.34351503759399,
+                "missing_cells": 44448,
+                "total_cells": 408576
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170240
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1021440
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42560
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51072
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 204288
+              }
+            },
+            "rows_with_any_feature_missing": 4158
+          },
+          "3": {
+            "rows": 8512,
+            "min_target_time": "2024-01-01 00:00:00",
+            "max_target_time": "2024-12-31 23:00:00",
+            "min_forecast_origin": "2023-12-31 21:00:00",
+            "max_forecast_origin": "2024-12-31 20:00:00",
+            "target_years": [
+              2024
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 10.906171679197996,
+                "max_feature_missing_pct": 48.27302631578947,
+                "missing_cells": 44560,
+                "total_cells": 408576
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170240
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1021440
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42560
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51072
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 204288
+              }
+            },
+            "rows_with_any_feature_missing": 4166
+          },
+          "6": {
+            "rows": 8512,
+            "min_target_time": "2024-01-01 00:00:00",
+            "max_target_time": "2024-12-31 23:00:00",
+            "min_forecast_origin": "2023-12-31 18:00:00",
+            "max_forecast_origin": "2024-12-31 17:00:00",
+            "target_years": [
+              2024
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 10.942395050125313,
+                "max_feature_missing_pct": 48.34351503759399,
+                "missing_cells": 44708,
+                "total_cells": 408576
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170240
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1021440
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42560
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51072
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 204288
+              }
+            },
+            "rows_with_any_feature_missing": 4167
+          }
+        },
+        "test": {
+          "1": {
+            "rows": 8506,
+            "min_target_time": "2025-01-01 00:00:00",
+            "max_target_time": "2025-12-31 23:00:00",
+            "min_forecast_origin": "2024-12-31 23:00:00",
+            "max_forecast_origin": "2025-12-31 22:00:00",
+            "target_years": [
+              2025
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 5.613684458029625,
+                "max_feature_missing_pct": 23.136609452151422,
+                "missing_cells": 22920,
+                "total_cells": 408288
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170120
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1020720
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42530
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51036
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 204144
+              }
+            },
+            "rows_with_any_feature_missing": 2161
+          },
+          "3": {
+            "rows": 8506,
+            "min_target_time": "2025-01-01 00:00:00",
+            "max_target_time": "2025-12-31 23:00:00",
+            "min_forecast_origin": "2024-12-31 21:00:00",
+            "max_forecast_origin": "2025-12-31 20:00:00",
+            "target_years": [
+              2025
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 5.693040206912767,
+                "max_feature_missing_pct": 23.26592993181284,
+                "missing_cells": 23244,
+                "total_cells": 408288
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170120
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1020720
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42530
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51036
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 204144
+              }
+            },
+            "rows_with_any_feature_missing": 2173
+          },
+          "6": {
+            "rows": 8506,
+            "min_target_time": "2025-01-01 00:00:00",
+            "max_target_time": "2025-12-31 23:00:00",
+            "min_forecast_origin": "2024-12-31 18:00:00",
+            "max_forecast_origin": "2025-12-31 17:00:00",
+            "target_years": [
+              2025
+            ],
+            "feature_missingness": {
+              "Water Level": {
+                "mean_feature_missing_pct": 5.753781644329493,
+                "max_feature_missing_pct": 23.37173759699036,
+                "missing_cells": 23492,
+                "total_cells": 408288
+              },
+              "Rainfall": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 170120
+              },
+              "Weather": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 1020720
+              },
+              "Discharge": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 42530
+              },
+              "Time": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 51036
+              },
+              "Tide": {
+                "mean_feature_missing_pct": 0.0,
+                "max_feature_missing_pct": 0.0,
+                "missing_cells": 0,
+                "total_cells": 204144
+              }
+            },
+            "rows_with_any_feature_missing": 2183
+          }
+        }
+      },
+      "excluded_invalid_target_rows": 57513,
+      "valid_target_rows_outside_configured_splits": 60279,
+      "paired_core_vs_core_tide_complete_case_keys": {
+        "train_plus_1h": 17331,
+        "train_plus_3h": 17327,
+        "train_plus_6h": 17322,
+        "validation_plus_1h": 8056,
+        "validation_plus_3h": 7975,
+        "validation_plus_6h": 7998,
+        "test_plus_1h": 8218,
+        "test_plus_3h": 8172,
+        "test_plus_6h": 8173
+      }
+    }
+  }
+}

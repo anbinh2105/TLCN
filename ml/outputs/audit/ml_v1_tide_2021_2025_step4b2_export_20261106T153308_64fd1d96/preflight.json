@@ -1,0 +1,19 @@
+{
+  "run_id": "20261106T153308_64fd1d96",
+  "report_dir": "D:\\TLCN\\ml\\outputs\\audit\\ml_v1_tide_2021_2025_step4b2_export_20261106T153308_64fd1d96",
+  "container": "tlcn-airflow-scheduler-1",
+  "container_output_base": "/tmp/tlcn_ml_v1_step4b2_20261106T153308_64fd1d96",
+  "host_staging_parent": "D:\\TLCN\\ml\\data\\features\\.staging_ml_v1_tide_2021_2025_step4b2_20261106T153308_64fd1d96",
+  "host_final": "D:\\TLCN\\ml\\data\\features\\ml_v1_tide_2021_2025\\train-validation\\candidates",
+  "status": "PREFLIGHT_PASSED_PENDING_REGRESSION",
+  "controlled_mode": true,
+  "scope": "train-validation",
+  "execution_ready": false,
+  "test_lock_created": false,
+  "gold_sha256_before": "e298b8e48519d6bbc31c7cc1e10bad1c055c7b27bd1fd8d92e0193fa35edd51c",
+  "runtime": "PySpark 4.1.1 / Python 3.12.12 / Java 21.0.9",
+  "container_mem_available_kb": 3021216,
+  "host_disk_free_bytes": 48863285248,
+  "container_disk_available": "896 GiB",
+  "physical_test_decode_possible": true
+}

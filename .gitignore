@@ -9,3 +9,33 @@ __pycache__/
 *.log
 airflow/logs/*  
 reports/*
+
+# === TLCN ML: Local datasets ===
+/ml/data/
+/ml/**/train.npz
+/ml/**/cohorts/**/content.parquet
+/ml/**/test_dataset/
+
+# === TLCN ML: Runtime temporary files ===
+/ml/**/.ipynb_checkpoints/
+/ml/**/.pytest_cache/
+/ml/**/.mypy_cache/
+/ml/**/*.lock
+/ml/**/*.sqlite3-wal
+/ml/**/*.sqlite3-shm
+/ml/**/*.sqlite3-journal
+/ml/**/*.db-wal
+/ml/**/*.db-shm
+/ml/**/*.db-journal
+/ml/**/.env
+/ml/**/.env.local
+
+
+# === TLCN ML: Deployment backups ===
+/docker-compose.yml.bak.ml-deploy-*
+/requirements-py313-backup.txt
+
+
+# === TLCN ML: Private evidence and predictions ===
+/ml/models/final_runs/**/evidence/**/container.json
+/ml/models/validation_runs/**/predictions.json

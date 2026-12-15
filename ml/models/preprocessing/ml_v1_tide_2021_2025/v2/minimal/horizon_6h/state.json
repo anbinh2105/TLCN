@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "experiment_id": "ml_v1_tide_2021_2025",
+  "feature_set": "minimal",
+  "horizon_hours": 6,
+  "raw_feature_order": [
+    "wl_mean_lag_1h",
+    "wl_mean_lag_3h",
+    "wl_mean_lag_6h",
+    "wl_mean_lag_12h",
+    "wl_mean_lag_24h",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "indicator_feature_names": [
+    "wl_mean_lag_1h",
+    "wl_mean_lag_3h",
+    "wl_mean_lag_6h",
+    "wl_mean_lag_12h",
+    "wl_mean_lag_24h"
+  ],
+  "indicator_count": 5,
+  "transformed_dimension": 14,
+  "transformed_feature_order": [
+    "wl_mean_lag_1h",
+    "wl_mean_lag_3h",
+    "wl_mean_lag_6h",
+    "wl_mean_lag_12h",
+    "wl_mean_lag_24h",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "wl_mean_lag_1h__missing",
+    "wl_mean_lag_3h__missing",
+    "wl_mean_lag_6h__missing",
+    "wl_mean_lag_12h__missing",
+    "wl_mean_lag_24h__missing"
+  ],
+  "fit_split": "train",
+  "fit_rows": 22134,
+  "policy": {
+    "median": "exact_0.5_continuous_percentile_mean_of_middle_pair",
+    "missing": "null_nan_only_reject_infinity_all_missing_train",
+    "indicators": "train_missing_predictors_only_manifest_order_original_mask_binary_unscaled",
+    "numeric_scaler": "standard_scaler_train_imputed_numeric_only_ddof0",
+    "model_scaling": {
+      "random_forest": false,
+      "xgboost": false,
+      "svr": true,
+      "mlp": true
+    },
+    "target": "never_imputed_or_scaled",
+    "roundtrip_rtol": 1e-12,
+    "roundtrip_atol": 1e-12
+  },
+  "medians": [
+    0.7155,
+    0.7157500000000001,
+    0.7162499999999999,
+    0.716,
+    0.716,
+    0.0,
+    6.123233995736766e-17,
+    -0.23867276600594997,
+    0.05591699010060302
+  ],
+  "scaler": {
+    "mean": [
+      0.6400366880295485,
+      0.6406076196279943,
+      0.6412971583467075,
+      0.641028352437247,
+      0.6416522116583547,
+      -0.00030734891542026513,
+      0.00013963902932930181,
+      -0.10309265064429173,
+      0.018143473517304692
+    ],
+    "variance": [
+      0.39188687399951744,
+      0.3913058194627925,
+      0.3909142381903093,
+      0.39067205706151586,
+      0.3890708327654413,
+      0.49982605190822843,
+      0.5001738341293572,
+      0.502264390389396,
+      0.48677832936246496
+    ],
+    "scale": [
+      0.6260086852428786,
+      0.6255444184570689,
+      0.6252313477348279,
+      0.625037644515525,
+      0.6237554270428766,
+      0.7069837706116233,
+      0.7072296897962904,
+      0.7087061382472963,
+      0.697695011708171
+    ],
+    "fit_rows": 22134
+  },
+  "train_missing_counts": [
+    61,
+    73,
+    91,
+    127,
+    199,
+    0,
+    0,
+    0,
+    0
+  ],
+  "constant_train_features": [],
+  "provenance": {
+    "config_sha256": "e4ae32e0b943fd0fd7f9e3d8c5553844445c064fcb718a4d3304fd3affd62afe",
+    "feature_manifest_sha256": "3796ad81aca342abf03d7912d7b4a3bdb027f4283e92567a0e976f2b6ca3bbb2",
+    "split_manifest_sha256": "9ea34b2fdc6b32437585859c81ad6db5bbd6df6dab5381f5e65c213508d32cf0",
+    "implementation_sha256": {
+      "preprocessing.py": "37d3fc86afdbbfc35cfbf2303f0f15bced98f4e8e9bb00565231f52e899456ae",
+      "common.py": "89d49993fdc2b184cf378d883606a6728776780bb1598e914efa53df2174e7d9"
+    }
+  },
+  "runtime": {
+    "python": "3.12.12",
+    "numpy": "2.5.4",
+    "sklearn": "1.8.0"
+  },
+  "payload_sha256": "6823c9739bc1d6d9d09cc231b2fe2197e5abb1a1b37e2f1a630fe6d6d9faa43d"
+}

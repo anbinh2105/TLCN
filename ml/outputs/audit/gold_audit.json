@@ -1,0 +1,140 @@
+{
+  "generated_at_utc": "2026-10-27T08:12:50.661664+00:00",
+  "input": "D:\\TLCN\\ml\\data\\gold\\ml_hourly_parquet",
+  "files": [
+    "D:\\TLCN\\ml\\data\\gold\\ml_hourly_parquet\\part-00000-a13ee301-60fd-4bb2-bd76-70d2f7724472-c000.snappy.parquet"
+  ],
+  "status": "PASS",
+  "structural_issues": [],
+  "rows": 73656,
+  "columns": 44,
+  "locations": [
+    "CAN_THO_URBAN_CENTER"
+  ],
+  "time_min_utc": "2018-04-24T17:00:00+00:00",
+  "time_max_utc": "2026-09-18T16:00:00+00:00",
+  "duplicate_location_hour": 0,
+  "null_timestamps": 0,
+  "null_locations": 0,
+  "time_continuity": [
+    {
+      "location_id": "CAN_THO_URBAN_CENTER",
+      "non_hourly_intervals": 0,
+      "missing_hours_between_rows": 0,
+      "largest_gap_hours": 1.0
+    }
+  ],
+  "target": {
+    "non_null": 54982,
+    "missing": 18674,
+    "usable": 54485,
+    "usable_but_null": 0,
+    "min": -1.2335,
+    "max": 2.27375,
+    "mean": 0.6276977527136498
+  },
+  "all_five_present": 39571,
+  "all_five_usable": 39150,
+  "tide": {
+    "tide_present": {
+      "count": 43822,
+      "first": "2020-12-31T17:00:00+00:00",
+      "last": "2025-12-31T16:00:00+00:00"
+    },
+    "tide_usable": {
+      "count": 43822,
+      "first": "2020-12-31T17:00:00+00:00",
+      "last": "2025-12-31T16:00:00+00:00"
+    },
+    "recovered_count": 4986,
+    "quality_flags": {
+      "OBSERVED": 38836,
+      "<NULL>": 29834,
+      "RECOVERED": 4986
+    }
+  },
+  "longest_unusable_streaks": {
+    "water_level": [
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2019-11-11T07:00:00+00:00",
+        "end": "2020-05-25T07:00:00+00:00",
+        "hours": 4705
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2020-08-04T03:00:00+00:00",
+        "end": "2020-10-27T08:00:00+00:00",
+        "hours": 2022
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2020-12-16T05:00:00+00:00",
+        "end": "2021-02-25T03:00:00+00:00",
+        "hours": 1703
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2021-04-02T03:00:00+00:00",
+        "end": "2021-06-09T04:00:00+00:00",
+        "hours": 1634
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2019-09-13T01:00:00+00:00",
+        "end": "2019-11-03T06:00:00+00:00",
+        "hours": 1230
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2020-06-14T10:00:00+00:00",
+        "end": "2020-07-27T03:00:00+00:00",
+        "hours": 1026
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2019-05-21T07:00:00+00:00",
+        "end": "2019-06-25T04:00:00+00:00",
+        "hours": 838
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2019-03-30T01:00:00+00:00",
+        "end": "2019-04-27T03:00:00+00:00",
+        "hours": 675
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2019-01-25T03:00:00+00:00",
+        "end": "2019-02-21T09:00:00+00:00",
+        "hours": 655
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2021-06-17T04:00:00+00:00",
+        "end": "2021-07-11T01:00:00+00:00",
+        "hours": 574
+      }
+    ],
+    "tide": [
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2018-04-24T17:00:00+00:00",
+        "end": "2020-12-31T16:00:00+00:00",
+        "hours": 23568
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2025-12-31T17:00:00+00:00",
+        "end": "2026-09-18T16:00:00+00:00",
+        "hours": 6264
+      },
+      {
+        "location_id": "CAN_THO_URBAN_CENTER",
+        "start": "2021-11-28T18:00:00+00:00",
+        "end": "2021-11-28T19:00:00+00:00",
+        "hours": 2
+      }
+    ]
+  }
+}

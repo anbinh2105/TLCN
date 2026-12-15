@@ -1,0 +1,578 @@
+artifact_version: 1
+status: proposed_after_train_analysis_not_final
+selection_policy: Train-only proposals; final selection requires Validation; Test
+  is final evaluation only.
+train_scopes:
+  primary_target_years:
+  - 2022
+  - 2023
+  - 2024
+  tide_comparison_target_years:
+  - 2022
+  - 2023
+horizons_hours:
+- 1
+- 3
+- 6
+feature_sets:
+  baseline:
+    count: 1
+    columns:
+    - wl_mean_lag_1h
+  core:
+    count: 14
+    columns:
+    - wl_mean_lag_1h
+    - wl_mean_lag_24h
+    - rain_lag_1h
+    - rain_sum_roll_6h
+    - discharge_lag_1d
+    - discharge_lag_7d
+    - temperature_lag_1h
+    - humidity_lag_1h
+    - pressure_lag_1h
+    - wind_speed_lag_1h
+    - hour_sin
+    - hour_cos
+    - doy_sin
+    - doy_cos
+  full:
+    count: 183
+    definition: 199 main candidates except 16 features constant on Train.
+    columns:
+    - wl_mean_lag_1h
+    - wl_range_lag_1h
+    - rain_lag_1h
+    - temperature_lag_1h
+    - humidity_lag_1h
+    - pressure_lag_1h
+    - wind_speed_lag_1h
+    - wind_sin_lag_1h
+    - wind_cos_lag_1h
+    - wl_mean_lag_2h
+    - wl_range_lag_2h
+    - rain_lag_2h
+    - temperature_lag_2h
+    - humidity_lag_2h
+    - pressure_lag_2h
+    - wind_speed_lag_2h
+    - wind_sin_lag_2h
+    - wind_cos_lag_2h
+    - wl_mean_lag_3h
+    - wl_range_lag_3h
+    - rain_lag_3h
+    - temperature_lag_3h
+    - humidity_lag_3h
+    - pressure_lag_3h
+    - wind_speed_lag_3h
+    - wind_sin_lag_3h
+    - wind_cos_lag_3h
+    - wl_mean_lag_6h
+    - wl_range_lag_6h
+    - rain_lag_6h
+    - temperature_lag_6h
+    - humidity_lag_6h
+    - pressure_lag_6h
+    - wind_speed_lag_6h
+    - wind_sin_lag_6h
+    - wind_cos_lag_6h
+    - wl_mean_lag_12h
+    - wl_range_lag_12h
+    - rain_lag_12h
+    - temperature_lag_12h
+    - humidity_lag_12h
+    - pressure_lag_12h
+    - wind_speed_lag_12h
+    - wind_sin_lag_12h
+    - wind_cos_lag_12h
+    - wl_mean_lag_24h
+    - wl_range_lag_24h
+    - rain_lag_24h
+    - temperature_lag_24h
+    - humidity_lag_24h
+    - pressure_lag_24h
+    - wind_speed_lag_24h
+    - wind_sin_lag_24h
+    - wind_cos_lag_24h
+    - wl_mean_lag_48h
+    - wl_range_lag_48h
+    - rain_lag_48h
+    - temperature_lag_48h
+    - humidity_lag_48h
+    - pressure_lag_48h
+    - wind_speed_lag_48h
+    - wind_sin_lag_48h
+    - wind_cos_lag_48h
+    - wl_mean_lag_72h
+    - wl_range_lag_72h
+    - rain_lag_72h
+    - temperature_lag_72h
+    - humidity_lag_72h
+    - pressure_lag_72h
+    - wind_speed_lag_72h
+    - wind_sin_lag_72h
+    - wind_cos_lag_72h
+    - wl_mean_roll_mean_3h
+    - wl_mean_roll_std_3h
+    - wl_mean_roll_min_3h
+    - wl_mean_roll_max_3h
+    - wl_mean_roll_mean_6h
+    - wl_mean_roll_std_6h
+    - wl_mean_roll_min_6h
+    - wl_mean_roll_max_6h
+    - wl_mean_roll_mean_12h
+    - wl_mean_roll_std_12h
+    - wl_mean_roll_min_12h
+    - wl_mean_roll_max_12h
+    - wl_mean_roll_mean_24h
+    - wl_mean_roll_std_24h
+    - wl_mean_roll_min_24h
+    - wl_mean_roll_max_24h
+    - rain_sum_roll_3h
+    - rain_max_roll_3h
+    - rain_wet_hours_roll_3h
+    - rain_sum_roll_6h
+    - rain_max_roll_6h
+    - rain_wet_hours_roll_6h
+    - rain_sum_roll_12h
+    - rain_max_roll_12h
+    - rain_wet_hours_roll_12h
+    - rain_sum_roll_24h
+    - rain_max_roll_24h
+    - rain_wet_hours_roll_24h
+    - temperature_roll_mean_3h
+    - temperature_roll_std_3h
+    - temperature_roll_min_3h
+    - temperature_roll_max_3h
+    - temperature_roll_mean_6h
+    - temperature_roll_std_6h
+    - temperature_roll_min_6h
+    - temperature_roll_max_6h
+    - temperature_roll_mean_12h
+    - temperature_roll_std_12h
+    - temperature_roll_min_12h
+    - temperature_roll_max_12h
+    - temperature_roll_mean_24h
+    - temperature_roll_std_24h
+    - temperature_roll_min_24h
+    - temperature_roll_max_24h
+    - humidity_roll_mean_3h
+    - humidity_roll_std_3h
+    - humidity_roll_min_3h
+    - humidity_roll_max_3h
+    - humidity_roll_mean_6h
+    - humidity_roll_std_6h
+    - humidity_roll_min_6h
+    - humidity_roll_max_6h
+    - humidity_roll_mean_12h
+    - humidity_roll_std_12h
+    - humidity_roll_min_12h
+    - humidity_roll_max_12h
+    - humidity_roll_mean_24h
+    - humidity_roll_std_24h
+    - humidity_roll_min_24h
+    - humidity_roll_max_24h
+    - pressure_roll_mean_3h
+    - pressure_roll_std_3h
+    - pressure_roll_min_3h
+    - pressure_roll_max_3h
+    - pressure_roll_mean_6h
+    - pressure_roll_std_6h
+    - pressure_roll_min_6h
+    - pressure_roll_max_6h
+    - pressure_roll_mean_12h
+    - pressure_roll_std_12h
+    - pressure_roll_min_12h
+    - pressure_roll_max_12h
+    - pressure_roll_mean_24h
+    - pressure_roll_std_24h
+    - pressure_roll_min_24h
+    - pressure_roll_max_24h
+    - wind_speed_roll_mean_3h
+    - wind_speed_roll_std_3h
+    - wind_speed_roll_min_3h
+    - wind_speed_roll_max_3h
+    - wind_speed_roll_mean_6h
+    - wind_speed_roll_std_6h
+    - wind_speed_roll_min_6h
+    - wind_speed_roll_max_6h
+    - wind_speed_roll_mean_12h
+    - wind_speed_roll_std_12h
+    - wind_speed_roll_min_12h
+    - wind_speed_roll_max_12h
+    - wind_speed_roll_mean_24h
+    - wind_speed_roll_std_24h
+    - wind_speed_roll_min_24h
+    - wind_speed_roll_max_24h
+    - wind_sin_roll_mean_3h
+    - wind_sin_roll_mean_6h
+    - wind_sin_roll_mean_12h
+    - wind_sin_roll_mean_24h
+    - wind_cos_roll_mean_3h
+    - wind_cos_roll_mean_6h
+    - wind_cos_roll_mean_12h
+    - wind_cos_roll_mean_24h
+    - hour_sin
+    - hour_cos
+    - dow_sin
+    - dow_cos
+    - doy_sin
+    - doy_cos
+    - discharge_lag_1d
+    - discharge_lag_2d
+    - discharge_lag_3d
+    - discharge_lag_7d
+    - discharge_delta_1d
+  tide_comparison_by_horizon:
+    plus_1h:
+      count: 16
+      columns:
+      - wl_mean_lag_1h
+      - wl_mean_lag_24h
+      - rain_lag_1h
+      - rain_sum_roll_6h
+      - discharge_lag_1d
+      - discharge_lag_7d
+      - temperature_lag_1h
+      - humidity_lag_1h
+      - pressure_lag_1h
+      - wind_speed_lag_1h
+      - hour_sin
+      - hour_cos
+      - doy_sin
+      - doy_cos
+      - tide_lag_1h
+      - tide_lag_24h
+    plus_3h:
+      count: 16
+      columns:
+      - wl_mean_lag_1h
+      - wl_mean_lag_24h
+      - rain_lag_1h
+      - rain_sum_roll_6h
+      - discharge_lag_1d
+      - discharge_lag_7d
+      - temperature_lag_1h
+      - humidity_lag_1h
+      - pressure_lag_1h
+      - wind_speed_lag_1h
+      - hour_sin
+      - hour_cos
+      - doy_sin
+      - doy_cos
+      - tide_lag_24h
+      - tide_lag_48h
+    plus_6h:
+      count: 16
+      columns:
+      - wl_mean_lag_1h
+      - wl_mean_lag_24h
+      - rain_lag_1h
+      - rain_sum_roll_6h
+      - discharge_lag_1d
+      - discharge_lag_7d
+      - temperature_lag_1h
+      - humidity_lag_1h
+      - pressure_lag_1h
+      - wind_speed_lag_1h
+      - hour_sin
+      - hour_cos
+      - doy_sin
+      - doy_cos
+      - tide_lag_72h
+      - tide_lag_48h
+  full_plus_tide:
+    count: 207
+    definition: 183 non-constant main features plus 24 Tide OBSERVED-only candidates.
+    columns:
+    - wl_mean_lag_1h
+    - wl_range_lag_1h
+    - rain_lag_1h
+    - temperature_lag_1h
+    - humidity_lag_1h
+    - pressure_lag_1h
+    - wind_speed_lag_1h
+    - wind_sin_lag_1h
+    - wind_cos_lag_1h
+    - tide_lag_1h
+    - wl_mean_lag_2h
+    - wl_range_lag_2h
+    - rain_lag_2h
+    - temperature_lag_2h
+    - humidity_lag_2h
+    - pressure_lag_2h
+    - wind_speed_lag_2h
+    - wind_sin_lag_2h
+    - wind_cos_lag_2h
+    - tide_lag_2h
+    - wl_mean_lag_3h
+    - wl_range_lag_3h
+    - rain_lag_3h
+    - temperature_lag_3h
+    - humidity_lag_3h
+    - pressure_lag_3h
+    - wind_speed_lag_3h
+    - wind_sin_lag_3h
+    - wind_cos_lag_3h
+    - tide_lag_3h
+    - wl_mean_lag_6h
+    - wl_range_lag_6h
+    - rain_lag_6h
+    - temperature_lag_6h
+    - humidity_lag_6h
+    - pressure_lag_6h
+    - wind_speed_lag_6h
+    - wind_sin_lag_6h
+    - wind_cos_lag_6h
+    - tide_lag_6h
+    - wl_mean_lag_12h
+    - wl_range_lag_12h
+    - rain_lag_12h
+    - temperature_lag_12h
+    - humidity_lag_12h
+    - pressure_lag_12h
+    - wind_speed_lag_12h
+    - wind_sin_lag_12h
+    - wind_cos_lag_12h
+    - tide_lag_12h
+    - wl_mean_lag_24h
+    - wl_range_lag_24h
+    - rain_lag_24h
+    - temperature_lag_24h
+    - humidity_lag_24h
+    - pressure_lag_24h
+    - wind_speed_lag_24h
+    - wind_sin_lag_24h
+    - wind_cos_lag_24h
+    - tide_lag_24h
+    - wl_mean_lag_48h
+    - wl_range_lag_48h
+    - rain_lag_48h
+    - temperature_lag_48h
+    - humidity_lag_48h
+    - pressure_lag_48h
+    - wind_speed_lag_48h
+    - wind_sin_lag_48h
+    - wind_cos_lag_48h
+    - tide_lag_48h
+    - wl_mean_lag_72h
+    - wl_range_lag_72h
+    - rain_lag_72h
+    - temperature_lag_72h
+    - humidity_lag_72h
+    - pressure_lag_72h
+    - wind_speed_lag_72h
+    - wind_sin_lag_72h
+    - wind_cos_lag_72h
+    - tide_lag_72h
+    - wl_mean_roll_mean_3h
+    - wl_mean_roll_std_3h
+    - wl_mean_roll_min_3h
+    - wl_mean_roll_max_3h
+    - wl_mean_roll_mean_6h
+    - wl_mean_roll_std_6h
+    - wl_mean_roll_min_6h
+    - wl_mean_roll_max_6h
+    - wl_mean_roll_mean_12h
+    - wl_mean_roll_std_12h
+    - wl_mean_roll_min_12h
+    - wl_mean_roll_max_12h
+    - wl_mean_roll_mean_24h
+    - wl_mean_roll_std_24h
+    - wl_mean_roll_min_24h
+    - wl_mean_roll_max_24h
+    - rain_sum_roll_3h
+    - rain_max_roll_3h
+    - rain_wet_hours_roll_3h
+    - rain_sum_roll_6h
+    - rain_max_roll_6h
+    - rain_wet_hours_roll_6h
+    - rain_sum_roll_12h
+    - rain_max_roll_12h
+    - rain_wet_hours_roll_12h
+    - rain_sum_roll_24h
+    - rain_max_roll_24h
+    - rain_wet_hours_roll_24h
+    - temperature_roll_mean_3h
+    - temperature_roll_std_3h
+    - temperature_roll_min_3h
+    - temperature_roll_max_3h
+    - temperature_roll_mean_6h
+    - temperature_roll_std_6h
+    - temperature_roll_min_6h
+    - temperature_roll_max_6h
+    - temperature_roll_mean_12h
+    - temperature_roll_std_12h
+    - temperature_roll_min_12h
+    - temperature_roll_max_12h
+    - temperature_roll_mean_24h
+    - temperature_roll_std_24h
+    - temperature_roll_min_24h
+    - temperature_roll_max_24h
+    - humidity_roll_mean_3h
+    - humidity_roll_std_3h
+    - humidity_roll_min_3h
+    - humidity_roll_max_3h
+    - humidity_roll_mean_6h
+    - humidity_roll_std_6h
+    - humidity_roll_min_6h
+    - humidity_roll_max_6h
+    - humidity_roll_mean_12h
+    - humidity_roll_std_12h
+    - humidity_roll_min_12h
+    - humidity_roll_max_12h
+    - humidity_roll_mean_24h
+    - humidity_roll_std_24h
+    - humidity_roll_min_24h
+    - humidity_roll_max_24h
+    - pressure_roll_mean_3h
+    - pressure_roll_std_3h
+    - pressure_roll_min_3h
+    - pressure_roll_max_3h
+    - pressure_roll_mean_6h
+    - pressure_roll_std_6h
+    - pressure_roll_min_6h
+    - pressure_roll_max_6h
+    - pressure_roll_mean_12h
+    - pressure_roll_std_12h
+    - pressure_roll_min_12h
+    - pressure_roll_max_12h
+    - pressure_roll_mean_24h
+    - pressure_roll_std_24h
+    - pressure_roll_min_24h
+    - pressure_roll_max_24h
+    - wind_speed_roll_mean_3h
+    - wind_speed_roll_std_3h
+    - wind_speed_roll_min_3h
+    - wind_speed_roll_max_3h
+    - wind_speed_roll_mean_6h
+    - wind_speed_roll_std_6h
+    - wind_speed_roll_min_6h
+    - wind_speed_roll_max_6h
+    - wind_speed_roll_mean_12h
+    - wind_speed_roll_std_12h
+    - wind_speed_roll_min_12h
+    - wind_speed_roll_max_12h
+    - wind_speed_roll_mean_24h
+    - wind_speed_roll_std_24h
+    - wind_speed_roll_min_24h
+    - wind_speed_roll_max_24h
+    - wind_sin_roll_mean_3h
+    - wind_sin_roll_mean_6h
+    - wind_sin_roll_mean_12h
+    - wind_sin_roll_mean_24h
+    - wind_cos_roll_mean_3h
+    - wind_cos_roll_mean_6h
+    - wind_cos_roll_mean_12h
+    - wind_cos_roll_mean_24h
+    - tide_roll_mean_3h
+    - tide_roll_std_3h
+    - tide_roll_min_3h
+    - tide_roll_max_3h
+    - tide_roll_mean_6h
+    - tide_roll_std_6h
+    - tide_roll_min_6h
+    - tide_roll_max_6h
+    - tide_roll_mean_12h
+    - tide_roll_std_12h
+    - tide_roll_min_12h
+    - tide_roll_max_12h
+    - tide_roll_mean_24h
+    - tide_roll_std_24h
+    - tide_roll_min_24h
+    - tide_roll_max_24h
+    - hour_sin
+    - hour_cos
+    - dow_sin
+    - dow_cos
+    - doy_sin
+    - doy_cos
+    - discharge_lag_1d
+    - discharge_lag_2d
+    - discharge_lag_3d
+    - discharge_lag_7d
+    - discharge_delta_1d
+constant_train_features_excluded_from_full_not_removed_from_builder:
+- wl_completeness_lag_12h
+- wl_completeness_lag_1h
+- wl_completeness_lag_24h
+- wl_completeness_lag_2h
+- wl_completeness_lag_3h
+- wl_completeness_lag_48h
+- wl_completeness_lag_6h
+- wl_completeness_lag_72h
+- wl_obs_count_lag_12h
+- wl_obs_count_lag_1h
+- wl_obs_count_lag_24h
+- wl_obs_count_lag_2h
+- wl_obs_count_lag_3h
+- wl_obs_count_lag_48h
+- wl_obs_count_lag_6h
+- wl_obs_count_lag_72h
+sample_counts:
+  primary_plus_1h:
+    candidate_rows: 26304
+    valid_target_samples: 25886
+    train_target_years: 2022,2023,2024
+  primary_plus_3h:
+    candidate_rows: 26304
+    valid_target_samples: 25886
+    train_target_years: 2022,2023,2024
+  primary_plus_6h:
+    candidate_rows: 26304
+    valid_target_samples: 25886
+    train_target_years: 2022,2023,2024
+  tide_comparison_plus_1h:
+    candidate_rows: 17520
+    valid_target_samples: 17374
+    train_target_years: 2022,2023
+  tide_comparison_plus_3h:
+    candidate_rows: 17520
+    valid_target_samples: 17374
+    train_target_years: 2022,2023
+  tide_comparison_plus_6h:
+    candidate_rows: 17520
+    valid_target_samples: 17374
+    train_target_years: 2022,2023
+complete_case_counts:
+  primary_plus_1h:
+    branch: primary
+    horizon_hours: 1
+    target_valid: 25886
+    baseline: 25605
+    core: 25387
+  primary_plus_3h:
+    branch: primary
+    horizon_hours: 3
+    target_valid: 25886
+    baseline: 25605
+    core: 25302
+  primary_plus_6h:
+    branch: primary
+    horizon_hours: 6
+    target_valid: 25886
+    baseline: 25603
+    core: 25320
+  tide_comparison_plus_1h:
+    branch: tide_comparison
+    horizon_hours: 1
+    target_valid: 17374
+    baseline: 17365
+    core: 17331
+    tide_comparison: 17331
+  tide_comparison_plus_3h:
+    branch: tide_comparison
+    horizon_hours: 3
+    target_valid: 17374
+    baseline: 17361
+    core: 17327
+    tide_comparison: 17327
+  tide_comparison_plus_6h:
+    branch: tide_comparison
+    horizon_hours: 6
+    target_valid: 17374
+    baseline: 17356
+    core: 17322
+    tide_comparison: 17322
+final_selection_status: Not final; evaluate feature sets using Validation.
+test_used_for_selection: false

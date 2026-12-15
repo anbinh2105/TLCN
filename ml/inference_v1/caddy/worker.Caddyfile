@@ -1,0 +1,23 @@
+{
+	# Keep this listener HTTPS-only; do not create an automatic HTTP redirect listener.
+	auto_https disable_redirects
+	# Do not install Caddy's internal CA into the Windows trust store.
+	skip_install_trust
+}
+
+# Docker reached the Windows loopback listener during the TCP connectivity test.
+# Keep this listener bound only to loopback; do not bind to a LAN/Wi-Fi address.
+https://host.docker.internal:8443 {
+	bind 127.0.0.1
+	tls internal
+
+	basic_auth {
+		# External file contains: <username> <Caddy password hash>
+		import {$TLCN_CADDY_AUTH_FILE}
+	}
+
+	reverse_proxy 127.0.0.1:8000 {
+		# Caddy has already authenticated the request; do not pass credentials upstream.
+		header_up -Authorization
+	}
+}

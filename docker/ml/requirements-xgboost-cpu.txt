@@ -1,0 +1,4 @@
+# Official CPU-only py3 / Linux glibc >=2.28 / x86_64 wheel, verified for Python 3.12.
+# Source: https://pypi.org/pypi/xgboost-cpu/3.4.1/json
+# Never install the full xgboost distribution alongside xgboost-cpu.
+xgboost-cpu==3.4.1 --hash=sha256:1f16331f5c6beb2b40fbd4bf2834333062d93c9eb38b76186a5c206841dc1809

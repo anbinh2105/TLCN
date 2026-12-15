@@ -1,0 +1,37 @@
+{
+  "experiment_id": "ml_v1_tide_2021_2025",
+  "step": "step3_gold_quality",
+  "generated_at_utc": "2026-11-06T03:44:32.305526+00:00",
+  "scope": "train-validation",
+  "business_timezone": "Asia/Ho_Chi_Minh",
+  "audit_start": "2021-01-01T00:00:00+07:00",
+  "audit_end_exclusive": "2025-01-01T00:00:00+07:00",
+  "history_start": "2020-12-23T18:00:00+07:00",
+  "decoded_row_groups": [],
+  "status": "BLOCKED",
+  "scan_strategy": "metadata_proven_whole_row_groups_only",
+  "integrity_sha256_before": {
+    "D:\\TLCN\\ml\\data\\gold\\ml_hourly_parquet\\part-00000-a13ee301-60fd-4bb2-bd76-70d2f7724472-c000.snappy.parquet": "e298b8e48519d6bbc31c7cc1e10bad1c055c7b27bd1fd8d92e0193fa35edd51c"
+  },
+  "parquet_metadata": [
+    {
+      "file": "D:\\TLCN\\ml\\data\\gold\\ml_hourly_parquet\\part-00000-a13ee301-60fd-4bb2-bd76-70d2f7724472-c000.snappy.parquet",
+      "rows": 73656,
+      "schema": "hour_start: timestamp[ns]\nlocation_id: string\nwater_level_station_code: string\nwater_level_mean: double\nwater_level_min: double\nwater_level_max: double\nwater_level_last: double\nwater_level_obs_count: int64\nwater_level_expected_count: int32\nwater_level_completeness: double\nwater_level_quality_flag: string\nwater_level_present: bool\nwater_level_usable: bool\nrainfall_mm: double\nrainfall_quality_flag: string\nrainfall_present: bool\nrainfall_usable: bool\ntide_height_m: double\ntide_quality_flag: string\ntide_is_recovered: bool\ntide_recovery_method: string\ntide_present: bool\ntide_usable: bool\ndischarge_m3s: double\ndischarge_quality_flag: string\ndischarge_alignment_method: string\ndischarge_source_date: date32[day]\ndischarge_source_temporal_grain: string\ndischarge_is_hourly_observation: bool\ndischarge_present: bool\ndischarge_usable: bool\ntemperature_c: double\nhumidity_pct: double\npressure_hpa: double\nwind_speed: double\nwind_direction: double\nweather_quality_flag: string\nweather_present: bool\nweather_usable: bool\npresent_source_count: int32\nusable_source_count: int32\nall_five_present: bool\nall_five_usable: bool\ngold_processed_at: timestamp[ns]",
+      "row_groups": [
+        {
+          "index": 0,
+          "rows": 73656,
+          "timestamp_physical_type": "INT96",
+          "timestamp_bounds_available": false,
+          "timestamp_null_count": 0,
+          "has_column_index": false,
+          "has_offset_index": true,
+          "scan_decision": "blocked_unknown_timestamp_range"
+        }
+      ]
+    }
+  ],
+  "blocked_reason": "Naive/INT96 encoding is ambiguous: no timezone annotation or explicit storage contract, and contract-matching footer endpoints are unavailable; no +7h guess is allowed; part-00000-a13ee301-60fd-4bb2-bd76-70d2f7724472-c000.snappy.parquet row group 0: cannot prove the group excludes Test records",
+  "gold_hash_unchanged": true
+}

@@ -1,0 +1,11 @@
+﻿source,status,count,pct
+water_level,present,54982,74.65
+water_level,usable,54485,73.97
+rainfall,present,73656,100.0
+rainfall,usable,73639,99.98
+tide,present,43822,59.5
+tide,usable,43822,59.5
+discharge,present,73656,100.0
+discharge,usable,73656,100.0
+weather,present,73656,100.0
+weather,usable,73639,99.98

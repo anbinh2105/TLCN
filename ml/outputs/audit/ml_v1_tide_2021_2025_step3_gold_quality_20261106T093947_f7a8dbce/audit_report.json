@@ -1,0 +1,2476 @@
+{
+  "experiment_id": "ml_v1_tide_2021_2025",
+  "step": "step3_gold_quality",
+  "generated_at_utc": "2026-11-06T09:39:46.908283+00:00",
+  "scope": "train-validation",
+  "business_timezone": "Asia/Ho_Chi_Minh",
+  "audit_start": "2021-01-01T00:00:00+07:00",
+  "audit_end_exclusive": "2025-01-01T00:00:00+07:00",
+  "history_start": "2020-12-23T18:00:00+07:00",
+  "decoded_row_groups": [
+    {
+      "file": "D:\\TLCN\\ml\\data\\gold\\ml_hourly_parquet\\part-00000-a13ee301-60fd-4bb2-bd76-70d2f7724472-c000.snappy.parquet",
+      "row_group": 0
+    }
+  ],
+  "status": "PASS",
+  "scan_strategy": "authorized_mixed_source_decode_normalize_then_filter",
+  "test_use_policy": {
+    "physical_decode_allowed_for_source_audit_only": true,
+    "quality_statistics": false,
+    "record_export": false,
+    "preprocessing_fit": false,
+    "feature_selection": false,
+    "training": false,
+    "model_evaluation": false
+  },
+  "integrity_sha256_before": {
+    "D:\\TLCN\\ml\\data\\gold\\ml_hourly_parquet\\part-00000-a13ee301-60fd-4bb2-bd76-70d2f7724472-c000.snappy.parquet": "e298b8e48519d6bbc31c7cc1e10bad1c055c7b27bd1fd8d92e0193fa35edd51c"
+  },
+  "legacy_timezone_evidence": {
+    "mode": "utc_naive",
+    "basis": "User-confirmed legacy convention, saved Notebook 01 output and builder",
+    "evidence_sha256": {
+      "ml\\notebooks\\01_eda_visualization.ipynb": "d6a02528ea50c0c20161ae08a24f2a8a37b7c8614420e07aa10c9db6b37b4b3a",
+      "ml\\src\\build_features.py": "b7ed904e5f5a8dbd9f4d84a3b2c4ee4be5754562ac15c9958c2875227b55bef4"
+    }
+  },
+  "parquet_metadata": [
+    {
+      "file": "D:\\TLCN\\ml\\data\\gold\\ml_hourly_parquet\\part-00000-a13ee301-60fd-4bb2-bd76-70d2f7724472-c000.snappy.parquet",
+      "rows": 73656,
+      "schema": "hour_start: timestamp[ns]\nlocation_id: string\nwater_level_station_code: string\nwater_level_mean: double\nwater_level_min: double\nwater_level_max: double\nwater_level_last: double\nwater_level_obs_count: int64\nwater_level_expected_count: int32\nwater_level_completeness: double\nwater_level_quality_flag: string\nwater_level_present: bool\nwater_level_usable: bool\nrainfall_mm: double\nrainfall_quality_flag: string\nrainfall_present: bool\nrainfall_usable: bool\ntide_height_m: double\ntide_quality_flag: string\ntide_is_recovered: bool\ntide_recovery_method: string\ntide_present: bool\ntide_usable: bool\ndischarge_m3s: double\ndischarge_quality_flag: string\ndischarge_alignment_method: string\ndischarge_source_date: date32[day]\ndischarge_source_temporal_grain: string\ndischarge_is_hourly_observation: bool\ndischarge_present: bool\ndischarge_usable: bool\ntemperature_c: double\nhumidity_pct: double\npressure_hpa: double\nwind_speed: double\nwind_direction: double\nweather_quality_flag: string\nweather_present: bool\nweather_usable: bool\npresent_source_count: int32\nusable_source_count: int32\nall_five_present: bool\nall_five_usable: bool\ngold_processed_at: timestamp[ns]",
+      "row_groups": [
+        {
+          "index": 0,
+          "rows": 73656,
+          "timestamp_physical_type": "INT96",
+          "timestamp_bounds_available": false,
+          "timestamp_null_count": 0,
+          "has_column_index": false,
+          "has_offset_index": true,
+          "scan_decision": "authorized_source_audit_decode_then_scope_filter"
+        }
+      ]
+    }
+  ],
+  "timestamp_interpretation": {
+    "mode": "utc_naive",
+    "basis": "User-confirmed legacy convention, saved Notebook 01 output and builder",
+    "evidence_sha256": {
+      "ml\\notebooks\\01_eda_visualization.ipynb": "d6a02528ea50c0c20161ae08a24f2a8a37b7c8614420e07aa10c9db6b37b4b3a",
+      "ml\\src\\build_features.py": "b7ed904e5f5a8dbd9f4d84a3b2c4ee4be5754562ac15c9958c2875227b55bef4"
+    }
+  },
+  "quality": {
+    "status": "PASS",
+    "quality_issues": [],
+    "quality_warnings": [
+      "Physical rows are not timestamp-sorted; use timestamp ordering before sequence construction"
+    ],
+    "yearly": [
+      {
+        "year": 2021,
+        "expected_hours": 8760,
+        "gold_rows": 8760,
+        "missing_gold_hours": 0,
+        "water_level_present": 4771,
+        "water_level_missing_source_hours": 3989,
+        "water_level_present_but_unusable_flag": 11,
+        "water_level_present_but_invalid_target": 11,
+        "target_valid": 4760,
+        "target_invalid_hours": 4000,
+        "first_7_business_hours_target_valid": 0,
+        "last_7_business_hours_target_valid": 7,
+        "target_numeric": {
+          "null_in_gold": 3989,
+          "nan_or_non_numeric_in_gold": 0,
+          "positive_infinity": 0,
+          "negative_infinity": 0,
+          "finite": 4771
+        },
+        "invalid_target_run_count": 11,
+        "invalid_target_runs": [
+          {
+            "start": "2021-01-01T00:00:00+07:00",
+            "end_inclusive": "2021-02-25T10:00:00+07:00",
+            "hours": 1331
+          },
+          {
+            "start": "2021-03-10T11:00:00+07:00",
+            "end_inclusive": "2021-03-24T01:00:00+07:00",
+            "hours": 327
+          },
+          {
+            "start": "2021-04-02T10:00:00+07:00",
+            "end_inclusive": "2021-06-09T11:00:00+07:00",
+            "hours": 1634
+          },
+          {
+            "start": "2021-06-13T09:00:00+07:00",
+            "end_inclusive": "2021-06-13T11:00:00+07:00",
+            "hours": 3
+          },
+          {
+            "start": "2021-06-17T11:00:00+07:00",
+            "end_inclusive": "2021-07-11T08:00:00+07:00",
+            "hours": 574
+          },
+          {
+            "start": "2021-07-14T13:00:00+07:00",
+            "end_inclusive": "2021-07-19T18:00:00+07:00",
+            "hours": 126
+          },
+          {
+            "start": "2021-09-18T09:00:00+07:00",
+            "end_inclusive": "2021-09-18T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2021-10-18T08:00:00+07:00",
+            "end_inclusive": "2021-10-18T08:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2021-11-29T20:00:00+07:00",
+            "end_inclusive": "2021-11-29T20:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2021-12-06T12:00:00+07:00",
+            "end_inclusive": "2021-12-06T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2021-12-10T13:00:00+07:00",
+            "end_inclusive": "2021-12-10T13:00:00+07:00",
+            "hours": 1
+          }
+        ],
+        "invalid_target_run_length_distribution": {
+          "1": 5,
+          "3": 1,
+          "126": 1,
+          "327": 1,
+          "574": 1,
+          "1331": 1,
+          "1634": 1
+        },
+        "longest_invalid_target_run": {
+          "start": "2021-04-02T10:00:00+07:00",
+          "end_inclusive": "2021-06-09T11:00:00+07:00",
+          "hours": 1634
+        },
+        "sources": {
+          "water_level": {
+            "present": 4771,
+            "usable_flag": 4760,
+            "valid_numeric_usable": 4760,
+            "unusable_flag": 4000,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "COMPLETE": 4760,
+              "<NULL>": 3989,
+              "INCOMPLETE": 11
+            },
+            "numeric_columns": {
+              "water_level_mean": {
+                "null_in_gold": 3989,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 4771
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "rainfall": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "rainfall_mm": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "discharge": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "discharge_m3s": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "metadata_violations": {
+              "source_date_missing_or_not_expanded_local_day": 0,
+              "not_daily": 0,
+              "not_daily_expanded": 0,
+              "not_hourly_observation_false": 0
+            },
+            "days_with_conflicting_expanded_copies": 0
+          },
+          "weather": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "temperature_c": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "humidity_pct": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "pressure_hpa": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "wind_speed": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "wind_direction": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "tide": {
+            "present": 8758,
+            "usable_flag": 8758,
+            "valid_numeric_usable": 8758,
+            "unusable_flag": 2,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "RECOVERED": 4986,
+              "OBSERVED": 3772,
+              "<NULL>": 2
+            },
+            "numeric_columns": {
+              "tide_height_m": {
+                "null_in_gold": 2,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8758
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "observed": 3772,
+            "recovered": 4986,
+            "invalid_under_ml_policy": 2,
+            "metadata_counts": {
+              "tide_quality_flag": {
+                "RECOVERED": 4986,
+                "OBSERVED": 3772,
+                "<NULL>": 2
+              },
+              "tide_is_recovered": {
+                "True": 4986,
+                "False": 3772,
+                "<NULL>": 2
+              },
+              "tide_recovery_method": {
+                "excel_date_d_m": 4986,
+                "<NULL>": 3774
+              },
+              "tide_present": {
+                "True": 8758,
+                "False": 2
+              },
+              "tide_usable": {
+                "True": 8758,
+                "False": 2
+              }
+            },
+            "recovered_flag_mismatch": 0,
+            "recovered_without_method": 0,
+            "method_without_recovered": 0
+          }
+        },
+        "raw_timestamp_year_counts_for_valid_targets_in_allowed_year": {
+          "2021": 4760
+        }
+      },
+      {
+        "year": 2022,
+        "expected_hours": 8760,
+        "gold_rows": 8760,
+        "missing_gold_hours": 0,
+        "water_level_present": 8756,
+        "water_level_missing_source_hours": 4,
+        "water_level_present_but_unusable_flag": 5,
+        "water_level_present_but_invalid_target": 5,
+        "target_valid": 8751,
+        "target_invalid_hours": 9,
+        "first_7_business_hours_target_valid": 7,
+        "last_7_business_hours_target_valid": 7,
+        "target_numeric": {
+          "null_in_gold": 4,
+          "nan_or_non_numeric_in_gold": 0,
+          "positive_infinity": 0,
+          "negative_infinity": 0,
+          "finite": 8756
+        },
+        "invalid_target_run_count": 3,
+        "invalid_target_runs": [
+          {
+            "start": "2022-04-18T14:00:00+07:00",
+            "end_inclusive": "2022-04-18T15:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2022-05-15T12:00:00+07:00",
+            "end_inclusive": "2022-05-15T17:00:00+07:00",
+            "hours": 6
+          },
+          {
+            "start": "2022-07-03T13:00:00+07:00",
+            "end_inclusive": "2022-07-03T13:00:00+07:00",
+            "hours": 1
+          }
+        ],
+        "invalid_target_run_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "6": 1
+        },
+        "longest_invalid_target_run": {
+          "start": "2022-05-15T12:00:00+07:00",
+          "end_inclusive": "2022-05-15T17:00:00+07:00",
+          "hours": 6
+        },
+        "sources": {
+          "water_level": {
+            "present": 8756,
+            "usable_flag": 8751,
+            "valid_numeric_usable": 8751,
+            "unusable_flag": 9,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "COMPLETE": 8751,
+              "INCOMPLETE": 5,
+              "<NULL>": 4
+            },
+            "numeric_columns": {
+              "water_level_mean": {
+                "null_in_gold": 4,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8756
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "rainfall": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "rainfall_mm": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "discharge": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "discharge_m3s": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "metadata_violations": {
+              "source_date_missing_or_not_expanded_local_day": 0,
+              "not_daily": 0,
+              "not_daily_expanded": 0,
+              "not_hourly_observation_false": 0
+            },
+            "days_with_conflicting_expanded_copies": 0
+          },
+          "weather": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "temperature_c": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "humidity_pct": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "pressure_hpa": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "wind_speed": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "wind_direction": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "tide": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "tide_height_m": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "observed": 8760,
+            "recovered": 0,
+            "invalid_under_ml_policy": 0,
+            "metadata_counts": {
+              "tide_quality_flag": {
+                "OBSERVED": 8760
+              },
+              "tide_is_recovered": {
+                "False": 8760
+              },
+              "tide_recovery_method": {
+                "<NULL>": 8760
+              },
+              "tide_present": {
+                "True": 8760
+              },
+              "tide_usable": {
+                "True": 8760
+              }
+            },
+            "recovered_flag_mismatch": 0,
+            "recovered_without_method": 0,
+            "method_without_recovered": 0
+          }
+        },
+        "raw_timestamp_year_counts_for_valid_targets_in_allowed_year": {
+          "2022": 8744,
+          "2021": 7
+        }
+      },
+      {
+        "year": 2023,
+        "expected_hours": 8760,
+        "gold_rows": 8760,
+        "missing_gold_hours": 0,
+        "water_level_present": 8625,
+        "water_level_missing_source_hours": 135,
+        "water_level_present_but_unusable_flag": 2,
+        "water_level_present_but_invalid_target": 2,
+        "target_valid": 8623,
+        "target_invalid_hours": 137,
+        "first_7_business_hours_target_valid": 7,
+        "last_7_business_hours_target_valid": 7,
+        "target_numeric": {
+          "null_in_gold": 135,
+          "nan_or_non_numeric_in_gold": 0,
+          "positive_infinity": 0,
+          "negative_infinity": 0,
+          "finite": 8625
+        },
+        "invalid_target_run_count": 2,
+        "invalid_target_runs": [
+          {
+            "start": "2023-05-09T22:00:00+07:00",
+            "end_inclusive": "2023-05-09T23:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2023-05-19T20:00:00+07:00",
+            "end_inclusive": "2023-05-25T10:00:00+07:00",
+            "hours": 135
+          }
+        ],
+        "invalid_target_run_length_distribution": {
+          "2": 1,
+          "135": 1
+        },
+        "longest_invalid_target_run": {
+          "start": "2023-05-19T20:00:00+07:00",
+          "end_inclusive": "2023-05-25T10:00:00+07:00",
+          "hours": 135
+        },
+        "sources": {
+          "water_level": {
+            "present": 8625,
+            "usable_flag": 8623,
+            "valid_numeric_usable": 8623,
+            "unusable_flag": 137,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "COMPLETE": 8623,
+              "<NULL>": 135,
+              "INCOMPLETE": 2
+            },
+            "numeric_columns": {
+              "water_level_mean": {
+                "null_in_gold": 135,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8625
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "rainfall": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "rainfall_mm": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "discharge": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "discharge_m3s": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "metadata_violations": {
+              "source_date_missing_or_not_expanded_local_day": 0,
+              "not_daily": 0,
+              "not_daily_expanded": 0,
+              "not_hourly_observation_false": 0
+            },
+            "days_with_conflicting_expanded_copies": 0
+          },
+          "weather": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "temperature_c": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "humidity_pct": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "pressure_hpa": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "wind_speed": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              },
+              "wind_direction": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "tide": {
+            "present": 8760,
+            "usable_flag": 8760,
+            "valid_numeric_usable": 8760,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8760
+            },
+            "numeric_columns": {
+              "tide_height_m": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8760
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "observed": 8760,
+            "recovered": 0,
+            "invalid_under_ml_policy": 0,
+            "metadata_counts": {
+              "tide_quality_flag": {
+                "OBSERVED": 8760
+              },
+              "tide_is_recovered": {
+                "False": 8760
+              },
+              "tide_recovery_method": {
+                "<NULL>": 8760
+              },
+              "tide_present": {
+                "True": 8760
+              },
+              "tide_usable": {
+                "True": 8760
+              }
+            },
+            "recovered_flag_mismatch": 0,
+            "recovered_without_method": 0,
+            "method_without_recovered": 0
+          }
+        },
+        "raw_timestamp_year_counts_for_valid_targets_in_allowed_year": {
+          "2023": 8616,
+          "2022": 7
+        }
+      },
+      {
+        "year": 2024,
+        "expected_hours": 8784,
+        "gold_rows": 8784,
+        "missing_gold_hours": 0,
+        "water_level_present": 8784,
+        "water_level_missing_source_hours": 0,
+        "water_level_present_but_unusable_flag": 272,
+        "water_level_present_but_invalid_target": 272,
+        "target_valid": 8512,
+        "target_invalid_hours": 272,
+        "first_7_business_hours_target_valid": 7,
+        "last_7_business_hours_target_valid": 7,
+        "target_numeric": {
+          "null_in_gold": 0,
+          "nan_or_non_numeric_in_gold": 0,
+          "positive_infinity": 0,
+          "negative_infinity": 0,
+          "finite": 8784
+        },
+        "invalid_target_run_count": 265,
+        "invalid_target_runs": [
+          {
+            "start": "2024-02-06T02:00:00+07:00",
+            "end_inclusive": "2024-02-06T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-03-26T14:00:00+07:00",
+            "end_inclusive": "2024-03-26T15:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2024-04-05T12:00:00+07:00",
+            "end_inclusive": "2024-04-05T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-08T07:00:00+07:00",
+            "end_inclusive": "2024-05-08T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-26T02:00:00+07:00",
+            "end_inclusive": "2024-05-26T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-26T17:00:00+07:00",
+            "end_inclusive": "2024-05-26T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-27T03:00:00+07:00",
+            "end_inclusive": "2024-05-27T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-28T04:00:00+07:00",
+            "end_inclusive": "2024-05-28T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-28T18:00:00+07:00",
+            "end_inclusive": "2024-05-28T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-29T04:00:00+07:00",
+            "end_inclusive": "2024-05-29T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-29T11:00:00+07:00",
+            "end_inclusive": "2024-05-29T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-30T05:00:00+07:00",
+            "end_inclusive": "2024-05-30T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-31T06:00:00+07:00",
+            "end_inclusive": "2024-05-31T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-05-31T12:00:00+07:00",
+            "end_inclusive": "2024-05-31T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-01T07:00:00+07:00",
+            "end_inclusive": "2024-06-01T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-02T07:00:00+07:00",
+            "end_inclusive": "2024-06-02T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-02T13:00:00+07:00",
+            "end_inclusive": "2024-06-02T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-03T14:00:00+07:00",
+            "end_inclusive": "2024-06-03T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-03T22:00:00+07:00",
+            "end_inclusive": "2024-06-03T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-06T00:00:00+07:00",
+            "end_inclusive": "2024-06-06T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-07T01:00:00+07:00",
+            "end_inclusive": "2024-06-07T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-08T02:00:00+07:00",
+            "end_inclusive": "2024-06-08T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-09T02:00:00+07:00",
+            "end_inclusive": "2024-06-09T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-09T17:00:00+07:00",
+            "end_inclusive": "2024-06-09T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-10T03:00:00+07:00",
+            "end_inclusive": "2024-06-10T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-10T17:00:00+07:00",
+            "end_inclusive": "2024-06-10T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-11T04:00:00+07:00",
+            "end_inclusive": "2024-06-11T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-11T10:00:00+07:00",
+            "end_inclusive": "2024-06-11T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-12T04:00:00+07:00",
+            "end_inclusive": "2024-06-12T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-12T10:00:00+07:00",
+            "end_inclusive": "2024-06-12T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-13T05:00:00+07:00",
+            "end_inclusive": "2024-06-13T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-14T05:00:00+07:00",
+            "end_inclusive": "2024-06-14T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-14T11:00:00+07:00",
+            "end_inclusive": "2024-06-14T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-15T05:00:00+07:00",
+            "end_inclusive": "2024-06-15T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-15T12:00:00+07:00",
+            "end_inclusive": "2024-06-15T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-16T13:00:00+07:00",
+            "end_inclusive": "2024-06-16T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-18T14:00:00+07:00",
+            "end_inclusive": "2024-06-18T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-18T22:00:00+07:00",
+            "end_inclusive": "2024-06-18T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-19T14:00:00+07:00",
+            "end_inclusive": "2024-06-19T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-19T23:00:00+07:00",
+            "end_inclusive": "2024-06-19T23:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-20T15:00:00+07:00",
+            "end_inclusive": "2024-06-20T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-21T14:00:00+07:00",
+            "end_inclusive": "2024-06-21T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-22T01:00:00+07:00",
+            "end_inclusive": "2024-06-22T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-23T01:00:00+07:00",
+            "end_inclusive": "2024-06-23T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-23T15:00:00+07:00",
+            "end_inclusive": "2024-06-23T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-24T02:00:00+07:00",
+            "end_inclusive": "2024-06-24T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-24T17:00:00+07:00",
+            "end_inclusive": "2024-06-24T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-26T03:00:00+07:00",
+            "end_inclusive": "2024-06-26T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-27T04:00:00+07:00",
+            "end_inclusive": "2024-06-27T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-27T10:00:00+07:00",
+            "end_inclusive": "2024-06-27T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-28T05:00:00+07:00",
+            "end_inclusive": "2024-06-28T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-29T05:00:00+07:00",
+            "end_inclusive": "2024-06-29T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-29T11:00:00+07:00",
+            "end_inclusive": "2024-06-29T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-30T06:00:00+07:00",
+            "end_inclusive": "2024-06-30T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-06-30T11:00:00+07:00",
+            "end_inclusive": "2024-06-30T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-01T21:00:00+07:00",
+            "end_inclusive": "2024-07-01T21:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-02T12:00:00+07:00",
+            "end_inclusive": "2024-07-02T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-03T13:00:00+07:00",
+            "end_inclusive": "2024-07-03T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-04T14:00:00+07:00",
+            "end_inclusive": "2024-07-04T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-05T15:00:00+07:00",
+            "end_inclusive": "2024-07-05T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-06T01:00:00+07:00",
+            "end_inclusive": "2024-07-06T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-06T15:00:00+07:00",
+            "end_inclusive": "2024-07-06T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-07T01:00:00+07:00",
+            "end_inclusive": "2024-07-07T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-07T16:00:00+07:00",
+            "end_inclusive": "2024-07-07T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-08T02:00:00+07:00",
+            "end_inclusive": "2024-07-08T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-08T16:00:00+07:00",
+            "end_inclusive": "2024-07-08T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-09T03:00:00+07:00",
+            "end_inclusive": "2024-07-09T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-09T18:00:00+07:00",
+            "end_inclusive": "2024-07-09T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-10T03:00:00+07:00",
+            "end_inclusive": "2024-07-10T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-10T18:00:00+07:00",
+            "end_inclusive": "2024-07-10T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-11T03:00:00+07:00",
+            "end_inclusive": "2024-07-11T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-12T04:00:00+07:00",
+            "end_inclusive": "2024-07-12T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-13T04:00:00+07:00",
+            "end_inclusive": "2024-07-13T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-13T10:00:00+07:00",
+            "end_inclusive": "2024-07-13T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-14T10:00:00+07:00",
+            "end_inclusive": "2024-07-14T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-16T11:00:00+07:00",
+            "end_inclusive": "2024-07-16T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-18T12:00:00+07:00",
+            "end_inclusive": "2024-07-18T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-18T23:00:00+07:00",
+            "end_inclusive": "2024-07-18T23:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-19T23:00:00+07:00",
+            "end_inclusive": "2024-07-20T00:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2024-07-20T05:00:00+07:00",
+            "end_inclusive": "2024-07-20T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-21T05:00:00+07:00",
+            "end_inclusive": "2024-07-21T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-22T15:00:00+07:00",
+            "end_inclusive": "2024-07-22T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-23T02:00:00+07:00",
+            "end_inclusive": "2024-07-23T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-23T07:00:00+07:00",
+            "end_inclusive": "2024-07-23T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-24T03:00:00+07:00",
+            "end_inclusive": "2024-07-24T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-26T04:00:00+07:00",
+            "end_inclusive": "2024-07-26T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-26T09:00:00+07:00",
+            "end_inclusive": "2024-07-26T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-27T04:00:00+07:00",
+            "end_inclusive": "2024-07-27T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-29T10:00:00+07:00",
+            "end_inclusive": "2024-07-29T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-29T19:00:00+07:00",
+            "end_inclusive": "2024-07-29T19:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-30T11:00:00+07:00",
+            "end_inclusive": "2024-07-30T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-30T21:00:00+07:00",
+            "end_inclusive": "2024-07-30T21:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-31T12:00:00+07:00",
+            "end_inclusive": "2024-07-31T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-07-31T22:00:00+07:00",
+            "end_inclusive": "2024-07-31T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-01T04:00:00+07:00",
+            "end_inclusive": "2024-08-01T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-01T23:00:00+07:00",
+            "end_inclusive": "2024-08-01T23:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-02T04:00:00+07:00",
+            "end_inclusive": "2024-08-02T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-03T05:00:00+07:00",
+            "end_inclusive": "2024-08-03T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-04T01:00:00+07:00",
+            "end_inclusive": "2024-08-04T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-05T01:00:00+07:00",
+            "end_inclusive": "2024-08-05T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-06T02:00:00+07:00",
+            "end_inclusive": "2024-08-06T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-06T06:00:00+07:00",
+            "end_inclusive": "2024-08-06T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-07T02:00:00+07:00",
+            "end_inclusive": "2024-08-07T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-07T07:00:00+07:00",
+            "end_inclusive": "2024-08-07T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-09T03:00:00+07:00",
+            "end_inclusive": "2024-08-09T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-09T08:00:00+07:00",
+            "end_inclusive": "2024-08-09T08:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-10T03:00:00+07:00",
+            "end_inclusive": "2024-08-10T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-10T08:00:00+07:00",
+            "end_inclusive": "2024-08-10T08:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-11T03:00:00+07:00",
+            "end_inclusive": "2024-08-11T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-12T09:00:00+07:00",
+            "end_inclusive": "2024-08-12T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-12T17:00:00+07:00",
+            "end_inclusive": "2024-08-12T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-13T09:00:00+07:00",
+            "end_inclusive": "2024-08-13T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-13T18:00:00+07:00",
+            "end_inclusive": "2024-08-13T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-14T09:00:00+07:00",
+            "end_inclusive": "2024-08-14T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-14T19:00:00+07:00",
+            "end_inclusive": "2024-08-14T19:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-15T21:00:00+07:00",
+            "end_inclusive": "2024-08-15T21:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-16T03:00:00+07:00",
+            "end_inclusive": "2024-08-16T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-16T22:00:00+07:00",
+            "end_inclusive": "2024-08-16T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-17T23:00:00+07:00",
+            "end_inclusive": "2024-08-18T00:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2024-08-19T00:00:00+07:00",
+            "end_inclusive": "2024-08-19T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-20T01:00:00+07:00",
+            "end_inclusive": "2024-08-20T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-21T17:00:00+07:00",
+            "end_inclusive": "2024-08-21T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-23T03:00:00+07:00",
+            "end_inclusive": "2024-08-23T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-23T07:00:00+07:00",
+            "end_inclusive": "2024-08-23T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-24T03:00:00+07:00",
+            "end_inclusive": "2024-08-24T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-25T16:00:00+07:00",
+            "end_inclusive": "2024-08-25T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-26T17:00:00+07:00",
+            "end_inclusive": "2024-08-26T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-27T09:00:00+07:00",
+            "end_inclusive": "2024-08-27T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-28T09:00:00+07:00",
+            "end_inclusive": "2024-08-28T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-29T02:00:00+07:00",
+            "end_inclusive": "2024-08-29T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-30T22:00:00+07:00",
+            "end_inclusive": "2024-08-30T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-31T04:00:00+07:00",
+            "end_inclusive": "2024-08-31T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-08-31T23:00:00+07:00",
+            "end_inclusive": "2024-09-01T00:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2024-09-02T05:00:00+07:00",
+            "end_inclusive": "2024-09-02T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-03T06:00:00+07:00",
+            "end_inclusive": "2024-09-03T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-04T01:00:00+07:00",
+            "end_inclusive": "2024-09-04T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-04T05:00:00+07:00",
+            "end_inclusive": "2024-09-04T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-05T01:00:00+07:00",
+            "end_inclusive": "2024-09-05T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-06T06:00:00+07:00",
+            "end_inclusive": "2024-09-06T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-07T02:00:00+07:00",
+            "end_inclusive": "2024-09-07T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-07T07:00:00+07:00",
+            "end_inclusive": "2024-09-07T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-08T07:00:00+07:00",
+            "end_inclusive": "2024-09-08T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-08T15:00:00+07:00",
+            "end_inclusive": "2024-09-08T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-09T07:00:00+07:00",
+            "end_inclusive": "2024-09-09T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-09T16:00:00+07:00",
+            "end_inclusive": "2024-09-09T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-10T16:00:00+07:00",
+            "end_inclusive": "2024-09-10T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-11T18:00:00+07:00",
+            "end_inclusive": "2024-09-11T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-12T08:00:00+07:00",
+            "end_inclusive": "2024-09-12T08:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-12T18:00:00+07:00",
+            "end_inclusive": "2024-09-12T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-13T20:00:00+07:00",
+            "end_inclusive": "2024-09-13T20:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-15T04:00:00+07:00",
+            "end_inclusive": "2024-09-15T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-16T04:00:00+07:00",
+            "end_inclusive": "2024-09-16T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-16T23:00:00+07:00",
+            "end_inclusive": "2024-09-17T00:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2024-09-17T05:00:00+07:00",
+            "end_inclusive": "2024-09-17T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-18T00:00:00+07:00",
+            "end_inclusive": "2024-09-18T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-18T05:00:00+07:00",
+            "end_inclusive": "2024-09-18T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-19T01:00:00+07:00",
+            "end_inclusive": "2024-09-19T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-19T17:00:00+07:00",
+            "end_inclusive": "2024-09-19T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-20T01:00:00+07:00",
+            "end_inclusive": "2024-09-20T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-20T06:00:00+07:00",
+            "end_inclusive": "2024-09-20T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-21T07:00:00+07:00",
+            "end_inclusive": "2024-09-21T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-23T07:00:00+07:00",
+            "end_inclusive": "2024-09-23T07:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-23T16:00:00+07:00",
+            "end_inclusive": "2024-09-23T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-24T17:00:00+07:00",
+            "end_inclusive": "2024-09-24T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-25T08:00:00+07:00",
+            "end_inclusive": "2024-09-25T08:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-26T00:00:00+07:00",
+            "end_inclusive": "2024-09-26T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-26T19:00:00+07:00",
+            "end_inclusive": "2024-09-26T19:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-27T02:00:00+07:00",
+            "end_inclusive": "2024-09-27T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-27T21:00:00+07:00",
+            "end_inclusive": "2024-09-27T21:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-28T03:00:00+07:00",
+            "end_inclusive": "2024-09-28T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-28T22:00:00+07:00",
+            "end_inclusive": "2024-09-28T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-29T03:00:00+07:00",
+            "end_inclusive": "2024-09-29T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-09-30T23:00:00+07:00",
+            "end_inclusive": "2024-10-01T00:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2024-10-01T04:00:00+07:00",
+            "end_inclusive": "2024-10-01T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-02T00:00:00+07:00",
+            "end_inclusive": "2024-10-02T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-02T05:00:00+07:00",
+            "end_inclusive": "2024-10-02T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-03T00:00:00+07:00",
+            "end_inclusive": "2024-10-03T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-03T17:00:00+07:00",
+            "end_inclusive": "2024-10-03T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-04T13:00:00+07:00",
+            "end_inclusive": "2024-10-04T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-05T13:00:00+07:00",
+            "end_inclusive": "2024-10-05T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-06T14:00:00+07:00",
+            "end_inclusive": "2024-10-06T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-28T02:00:00+07:00",
+            "end_inclusive": "2024-10-28T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-29T03:00:00+07:00",
+            "end_inclusive": "2024-10-29T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-30T03:00:00+07:00",
+            "end_inclusive": "2024-10-30T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-31T03:00:00+07:00",
+            "end_inclusive": "2024-10-31T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-10-31T12:00:00+07:00",
+            "end_inclusive": "2024-10-31T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-02T18:00:00+07:00",
+            "end_inclusive": "2024-11-02T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-03T18:00:00+07:00",
+            "end_inclusive": "2024-11-03T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-05T14:00:00+07:00",
+            "end_inclusive": "2024-11-05T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-06T06:00:00+07:00",
+            "end_inclusive": "2024-11-06T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-06T15:00:00+07:00",
+            "end_inclusive": "2024-11-06T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-07T06:00:00+07:00",
+            "end_inclusive": "2024-11-07T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-08T22:00:00+07:00",
+            "end_inclusive": "2024-11-08T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-09T17:00:00+07:00",
+            "end_inclusive": "2024-11-09T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-10T00:00:00+07:00",
+            "end_inclusive": "2024-11-10T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-10T18:00:00+07:00",
+            "end_inclusive": "2024-11-10T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-11T19:00:00+07:00",
+            "end_inclusive": "2024-11-11T19:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-12T02:00:00+07:00",
+            "end_inclusive": "2024-11-12T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-13T21:00:00+07:00",
+            "end_inclusive": "2024-11-13T21:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-14T03:00:00+07:00",
+            "end_inclusive": "2024-11-14T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-14T11:00:00+07:00",
+            "end_inclusive": "2024-11-14T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-15T03:00:00+07:00",
+            "end_inclusive": "2024-11-15T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-15T12:00:00+07:00",
+            "end_inclusive": "2024-11-15T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-16T12:00:00+07:00",
+            "end_inclusive": "2024-11-16T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-17T04:00:00+07:00",
+            "end_inclusive": "2024-11-17T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-17T13:00:00+07:00",
+            "end_inclusive": "2024-11-17T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-18T14:00:00+07:00",
+            "end_inclusive": "2024-11-18T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-19T05:00:00+07:00",
+            "end_inclusive": "2024-11-19T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-19T15:00:00+07:00",
+            "end_inclusive": "2024-11-19T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-20T05:00:00+07:00",
+            "end_inclusive": "2024-11-20T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-20T15:00:00+07:00",
+            "end_inclusive": "2024-11-20T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-21T06:00:00+07:00",
+            "end_inclusive": "2024-11-21T06:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-22T16:00:00+07:00",
+            "end_inclusive": "2024-11-22T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-22T23:00:00+07:00",
+            "end_inclusive": "2024-11-23T00:00:00+07:00",
+            "hours": 2
+          },
+          {
+            "start": "2024-11-23T17:00:00+07:00",
+            "end_inclusive": "2024-11-23T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-24T00:00:00+07:00",
+            "end_inclusive": "2024-11-24T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-24T18:00:00+07:00",
+            "end_inclusive": "2024-11-24T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-25T19:00:00+07:00",
+            "end_inclusive": "2024-11-25T19:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-26T20:00:00+07:00",
+            "end_inclusive": "2024-11-26T20:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-27T10:00:00+07:00",
+            "end_inclusive": "2024-11-27T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-28T02:00:00+07:00",
+            "end_inclusive": "2024-11-28T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-29T02:00:00+07:00",
+            "end_inclusive": "2024-11-29T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-29T11:00:00+07:00",
+            "end_inclusive": "2024-11-29T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-11-30T02:00:00+07:00",
+            "end_inclusive": "2024-11-30T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-01T03:00:00+07:00",
+            "end_inclusive": "2024-12-01T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-02T03:00:00+07:00",
+            "end_inclusive": "2024-12-02T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-02T13:00:00+07:00",
+            "end_inclusive": "2024-12-02T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-03T04:00:00+07:00",
+            "end_inclusive": "2024-12-03T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-03T13:00:00+07:00",
+            "end_inclusive": "2024-12-03T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-04T14:00:00+07:00",
+            "end_inclusive": "2024-12-04T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-05T15:00:00+07:00",
+            "end_inclusive": "2024-12-05T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-06T05:00:00+07:00",
+            "end_inclusive": "2024-12-06T05:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-07T16:00:00+07:00",
+            "end_inclusive": "2024-12-07T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-08T17:00:00+07:00",
+            "end_inclusive": "2024-12-08T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-08T23:00:00+07:00",
+            "end_inclusive": "2024-12-08T23:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-10T18:00:00+07:00",
+            "end_inclusive": "2024-12-10T18:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-11T00:00:00+07:00",
+            "end_inclusive": "2024-12-11T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-12T09:00:00+07:00",
+            "end_inclusive": "2024-12-12T09:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-13T02:00:00+07:00",
+            "end_inclusive": "2024-12-13T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-14T02:00:00+07:00",
+            "end_inclusive": "2024-12-14T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-14T11:00:00+07:00",
+            "end_inclusive": "2024-12-14T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-15T02:00:00+07:00",
+            "end_inclusive": "2024-12-15T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-15T12:00:00+07:00",
+            "end_inclusive": "2024-12-15T12:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-16T03:00:00+07:00",
+            "end_inclusive": "2024-12-16T03:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-16T13:00:00+07:00",
+            "end_inclusive": "2024-12-16T13:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-17T04:00:00+07:00",
+            "end_inclusive": "2024-12-17T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-17T14:00:00+07:00",
+            "end_inclusive": "2024-12-17T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-18T04:00:00+07:00",
+            "end_inclusive": "2024-12-18T04:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-18T14:00:00+07:00",
+            "end_inclusive": "2024-12-18T14:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-19T15:00:00+07:00",
+            "end_inclusive": "2024-12-19T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-20T15:00:00+07:00",
+            "end_inclusive": "2024-12-20T15:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-21T16:00:00+07:00",
+            "end_inclusive": "2024-12-21T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-21T22:00:00+07:00",
+            "end_inclusive": "2024-12-21T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-22T16:00:00+07:00",
+            "end_inclusive": "2024-12-22T16:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-22T22:00:00+07:00",
+            "end_inclusive": "2024-12-22T22:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-24T17:00:00+07:00",
+            "end_inclusive": "2024-12-24T17:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-25T08:00:00+07:00",
+            "end_inclusive": "2024-12-25T08:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-26T00:00:00+07:00",
+            "end_inclusive": "2024-12-26T00:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-27T01:00:00+07:00",
+            "end_inclusive": "2024-12-27T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-27T10:00:00+07:00",
+            "end_inclusive": "2024-12-27T10:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-28T01:00:00+07:00",
+            "end_inclusive": "2024-12-28T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-28T11:00:00+07:00",
+            "end_inclusive": "2024-12-28T11:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-29T01:00:00+07:00",
+            "end_inclusive": "2024-12-29T01:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-30T02:00:00+07:00",
+            "end_inclusive": "2024-12-30T02:00:00+07:00",
+            "hours": 1
+          },
+          {
+            "start": "2024-12-31T13:00:00+07:00",
+            "end_inclusive": "2024-12-31T13:00:00+07:00",
+            "hours": 1
+          }
+        ],
+        "invalid_target_run_length_distribution": {
+          "1": 258,
+          "2": 7
+        },
+        "longest_invalid_target_run": {
+          "start": "2024-03-26T14:00:00+07:00",
+          "end_inclusive": "2024-03-26T15:00:00+07:00",
+          "hours": 2
+        },
+        "sources": {
+          "water_level": {
+            "present": 8784,
+            "usable_flag": 8512,
+            "valid_numeric_usable": 8512,
+            "unusable_flag": 272,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "COMPLETE": 8512,
+              "OFF_GRID_OBSERVATIONS": 267,
+              "INCOMPLETE": 5
+            },
+            "numeric_columns": {
+              "water_level_mean": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "rainfall": {
+            "present": 8784,
+            "usable_flag": 8784,
+            "valid_numeric_usable": 8784,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8784
+            },
+            "numeric_columns": {
+              "rainfall_mm": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "discharge": {
+            "present": 8784,
+            "usable_flag": 8784,
+            "valid_numeric_usable": 8784,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8784
+            },
+            "numeric_columns": {
+              "discharge_m3s": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "metadata_violations": {
+              "source_date_missing_or_not_expanded_local_day": 0,
+              "not_daily": 0,
+              "not_daily_expanded": 0,
+              "not_hourly_observation_false": 0
+            },
+            "days_with_conflicting_expanded_copies": 0
+          },
+          "weather": {
+            "present": 8784,
+            "usable_flag": 8784,
+            "valid_numeric_usable": 8784,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8784
+            },
+            "numeric_columns": {
+              "temperature_c": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              },
+              "humidity_pct": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              },
+              "pressure_hpa": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              },
+              "wind_speed": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              },
+              "wind_direction": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0
+          },
+          "tide": {
+            "present": 8784,
+            "usable_flag": 8784,
+            "valid_numeric_usable": 8784,
+            "unusable_flag": 0,
+            "usable_but_not_present": 0,
+            "usable_but_invalid": 0,
+            "quality_flags": {
+              "OBSERVED": 8784
+            },
+            "numeric_columns": {
+              "tide_height_m": {
+                "null_in_gold": 0,
+                "nan_or_non_numeric_in_gold": 0,
+                "positive_infinity": 0,
+                "negative_infinity": 0,
+                "finite": 8784
+              }
+            },
+            "usable_without_quality_flag": 0,
+            "usable_outside_gold_quality_flags": 0,
+            "observed": 8784,
+            "recovered": 0,
+            "invalid_under_ml_policy": 0,
+            "metadata_counts": {
+              "tide_quality_flag": {
+                "OBSERVED": 8784
+              },
+              "tide_is_recovered": {
+                "False": 8784
+              },
+              "tide_recovery_method": {
+                "<NULL>": 8784
+              },
+              "tide_present": {
+                "True": 8784
+              },
+              "tide_usable": {
+                "True": 8784
+              }
+            },
+            "recovered_flag_mismatch": 0,
+            "recovered_without_method": 0,
+            "method_without_recovered": 0
+          }
+        },
+        "raw_timestamp_year_counts_for_valid_targets_in_allowed_year": {
+          "2024": 8505,
+          "2023": 7
+        }
+      }
+    ],
+    "strict24_history_quality_only": [
+      {
+        "target_year": 2021,
+        "horizon_hours": 1,
+        "target_valid": 4760,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 4490,
+        "all24_water_level_and_tide_valid": 4472,
+        "water_level_coverage_pct": 94.3277
+      },
+      {
+        "target_year": 2021,
+        "horizon_hours": 3,
+        "target_valid": 4760,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 4479,
+        "all24_water_level_and_tide_valid": 4461,
+        "water_level_coverage_pct": 94.0966
+      },
+      {
+        "target_year": 2021,
+        "horizon_hours": 6,
+        "target_valid": 4760,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 4464,
+        "all24_water_level_and_tide_valid": 4446,
+        "water_level_coverage_pct": 93.7815
+      },
+      {
+        "target_year": 2022,
+        "horizon_hours": 1,
+        "target_valid": 8751,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 8677,
+        "all24_water_level_and_tide_valid": 8677,
+        "water_level_coverage_pct": 99.1544
+      },
+      {
+        "target_year": 2022,
+        "horizon_hours": 3,
+        "target_valid": 8751,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 8675,
+        "all24_water_level_and_tide_valid": 8675,
+        "water_level_coverage_pct": 99.1315
+      },
+      {
+        "target_year": 2022,
+        "horizon_hours": 6,
+        "target_valid": 8751,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 8673,
+        "all24_water_level_and_tide_valid": 8673,
+        "water_level_coverage_pct": 99.1087
+      },
+      {
+        "target_year": 2023,
+        "horizon_hours": 1,
+        "target_valid": 8623,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 8573,
+        "all24_water_level_and_tide_valid": 8573,
+        "water_level_coverage_pct": 99.4202
+      },
+      {
+        "target_year": 2023,
+        "horizon_hours": 3,
+        "target_valid": 8623,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 8571,
+        "all24_water_level_and_tide_valid": 8571,
+        "water_level_coverage_pct": 99.397
+      },
+      {
+        "target_year": 2023,
+        "horizon_hours": 6,
+        "target_valid": 8623,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 8568,
+        "all24_water_level_and_tide_valid": 8568,
+        "water_level_coverage_pct": 99.3622
+      },
+      {
+        "target_year": 2024,
+        "horizon_hours": 1,
+        "target_valid": 8512,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 4397,
+        "all24_water_level_and_tide_valid": 4397,
+        "water_level_coverage_pct": 51.6565
+      },
+      {
+        "target_year": 2024,
+        "horizon_hours": 3,
+        "target_valid": 8512,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 4403,
+        "all24_water_level_and_tide_valid": 4403,
+        "water_level_coverage_pct": 51.727
+      },
+      {
+        "target_year": 2024,
+        "horizon_hours": 6,
+        "target_valid": 8512,
+        "history_hours": 24,
+        "cutoff_rule": "target_time - horizon - 1h",
+        "all24_water_level_valid": 4397,
+        "all24_water_level_and_tide_valid": 4397,
+        "water_level_coverage_pct": 51.6565
+      }
+    ],
+    "timeline": {
+      "duplicate_location_hour": 0,
+      "out_of_order_transitions": 2,
+      "history_start": "2020-12-23T18:00:00+07:00",
+      "audit_start": "2021-01-01T00:00:00+07:00",
+      "audit_end_exclusive": "2025-01-01T00:00:00+07:00",
+      "actual_allowed_time_min": "2020-12-23T18:00:00+07:00",
+      "actual_allowed_time_max": "2024-12-31T23:00:00+07:00",
+      "permitted_history_hours_read": 198,
+      "history_water_level_valid_hours": 0,
+      "history_tide_valid_hours": 0,
+      "missing_history_clock_slots": 0,
+      "raw_hour_start_preserved": true
+    },
+    "availability": {
+      "tide_gold_usable_is_not_lag_window_completeness": true,
+      "complete_history_is_not_proof_of_available_at": true,
+      "tide_available_at": "not_verified",
+      "tide_source_file": "not_present_in_current_Gold_export",
+      "discharge_rule": "source_date_strictly_before_local_date_of_forecast_origin",
+      "discharge_publication_time": "unverified; no rule change in this audit",
+      "wind_speed_unit": "TO_BE_VERIFIED",
+      "lstm_missingness_policy": "not_selected_by_this_audit"
+    }
+  },
+  "gold_hash_unchanged": true
+}

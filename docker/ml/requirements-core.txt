@@ -1,0 +1,16 @@
+# Exact versions from the audited Python 3.12.12 ML runtime.
+# Spark 4.1.1 + Py4J are provided by the immutable base via PYTHONPATH, not pip.
+pip==25.3
+numpy==2.5.4
+scipy==1.16.3
+scikit-learn==1.8.0
+joblib==1.5.2
+threadpoolctl==3.6.0
+pandas==3.1.0
+pyarrow==18.1.0
+PyYAML==6.0.3
+python-dateutil==2.9.0.post0
+six==1.17.0
+pytz==2025.2
+tzdata==2025.2
+packaging==25.0

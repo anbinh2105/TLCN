@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/home/airflow/.local/bin/python",
+    "-u",
+    "-B",
+    "/opt/project/ml/src/export_ml_features.py",
+    "--project-root",
+    "/opt/project",
+    "--gold",
+    "/opt/project/ml/data/gold/ml_hourly_parquet",
+    "--output",
+    "/tmp/tlcn_ml_v1_step4b2_20261106T153308_64fd1d96",
+    "--scope",
+    "train-validation",
+    "--prepare-development-export",
+    "--shuffle-partitions",
+    "4",
+    "--output-partitions",
+    "4"
+  ],
+  "started_utc": "2026-11-06T15:40:26.188855+00:00",
+  "container": "tlcn-airflow-scheduler-1",
+  "driver_memory": "1g",
+  "master": "local[2]",
+  "status": "EXPORTED_PENDING_INDEPENDENT_VALIDATION",
+  "ended_utc": "2026-11-06T15:42:45.331205+00:00",
+  "elapsed_seconds": 138.535,
+  "exit_code": 0
+}
