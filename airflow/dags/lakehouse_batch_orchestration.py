@@ -62,6 +62,39 @@ def lakehouse_batch_orchestration():
         print("Ingestion Dry-run completed successfully.")
         print("No Bronze ingestion executed.")
 
+
+    @task
+    def validate_batch_manifest(**context):
+        """Read-only validation for an explicitly selected batch."""
+        from ingestion.batch.batch_manifest import load_batch_manifest
+
+        dag_run = context.get("dag_run")
+        conf = dag_run.conf if dag_run else {}
+        batch_id = (conf or {}).get("batch_id")
+
+        if not batch_id:
+            print("No batch_id supplied; manifest validation not requested.")
+            return {"status": "NOT_REQUESTED"}
+
+        manifest = load_batch_manifest(batch_id)
+
+        counts = {
+            source: len(records)
+            for source, records in manifest.items()
+        }
+
+        if not any(counts.values()):
+            raise ValueError(
+                f"Batch {batch_id} has no SUCCESS Bronze objects"
+            )
+
+        print("MANIFEST_PREFLIGHT: PASS")
+        return {
+            "status": "VALIDATED",
+            "batch_id": batch_id,
+            "counts": counts,
+        }
+
     silver_stage = SparkSubmitOperator(
         task_id="silver_batch_dry_run",
         conn_id="spark_default",
@@ -192,9 +225,7 @@ def lakehouse_batch_orchestration():
     )
 
     (
-        preflight()
-        >> ingestion_stage()
-        >> silver_stage
+        preflight() >> validate_batch_manifest() >> ingestion_stage() >> silver_stage
         >> gold_stage
         >> warehouse_stage
         >> dbt_stage()

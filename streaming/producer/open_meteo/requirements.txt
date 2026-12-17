@@ -1,0 +1,4 @@
+requests==2.34.2
+kafka-python==3.0.11
+PyYAML==6.0.3
+rfc8785==0.1.4

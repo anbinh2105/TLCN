@@ -5,6 +5,8 @@ silver:
   weather:
     business_key:
       - timestamp
+      - latitude
+      - longitude
 
     timestamp_column:
       source: timestamp

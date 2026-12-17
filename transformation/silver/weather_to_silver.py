@@ -59,7 +59,10 @@ REQUIRED_COLUMNS = [
 # 1. Read Bronze
 # ============================================================
 
-def read_weather_bronze(spark) -> DataFrame:
+def read_weather_bronze(
+    spark,
+    bronze_path_override: str | None = None,
+) -> DataFrame:
     """
     Read Weather CSV files from Bronze on MinIO.
 
@@ -70,7 +73,11 @@ def read_weather_bronze(spark) -> DataFrame:
     Bronze object.
     """
 
-    bronze_path = get_bronze_path(SOURCE)
+    bronze_path = (
+        bronze_path_override
+        if bronze_path_override is not None
+        else get_bronze_path(SOURCE)
+    )
 
     print()
     print("[INFO] Reading Bronze Weather")

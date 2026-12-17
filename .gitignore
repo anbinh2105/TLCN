@@ -9,3 +9,76 @@ __pycache__/
 *.log
 airflow/logs/*  
 reports/*
+/streaming/dependencies/jars/*.jar
+/streaming/dependencies/jars/*.part
+/var/state/open_meteo/
+/.env.nifi
+
+
+# TLCN GitHub Experimental Scope
+
+# Local diagnostics and temporary artifacts
+/diagnostics/
+/.tmp_*/
+/.pytest_cache/
+/logs/
+/var/state/
+/airflow/dag_backups/
+
+# Exported datasets
+/exports/ml_hourly/
+
+# Backup and generated files
+*.bak
+*.bak_*
+*.bak.*
+*.backup
+*.tmp
+*.class
+*.crc
+/docker-compose.backup-before-hive3.yml
+
+# Local credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.jceks
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Local IAM verification evidence
+/weather_a2_hive_warehouse_policy.json
+/weather_a2_server_policy_verify.json
+
+# Production documentation held for review
+/docs/nifi/N9_PRODUCTION_DAG.md
+
+# Accidental command artifacts
+/--execute
+
+
+
+# TLCN Source Only Release
+
+# Docker infrastructure
+/docker/
+Dockerfile*
+docker-compose*.yml*
+docker-compose*.yaml*
+compose.yml
+compose.yaml
+.dockerignore
+
+# Generated dbt artifacts
+/dbt/flood_analytics/target/
+/dbt/flood_analytics/.user.yml
+
+# Runtime validation evidence
+/contracts/ml_hourly/validation_report.json
+
+# Local credential-bearing test
+/test_minio.py
+

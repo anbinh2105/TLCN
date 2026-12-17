@@ -1,0 +1,23 @@
+{
+  "contract_version": 1,
+  "mode": "dry-run",
+  "bucket": "flood-lakehouse",
+  "input_objects": {
+    "forecast": [
+      "bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_1823f9d7-b1ae-4cef-95dd-9d00b9f8600d.json",
+      "bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_8b9dffed-c5e0-43af-9f29-9fb27da4b46f.json"
+    ],
+    "flood": [
+      "bronze/nifi_mvp/open_meteo/flood/ingest_date=2026-12-11/flood_654dd270-2189-4fab-bc93-eae163d3b92b.json"
+    ]
+  },
+  "location_id": "CAN_THO_URBAN_CENTER",
+  "mapping_status": "PENDING_VERIFICATION",
+  "proposed_targets_only": {
+    "weather": "lakehouse.silver.weather_forecast",
+    "rainfall": "lakehouse.silver.rainfall_forecast",
+    "river_discharge": "lakehouse.silver.river_discharge_forecast"
+  },
+  "expected_rows": {"weather": 48, "rainfall": 48, "river_discharge": 3},
+  "expected_distinct_valid_times": {"weather": 24, "rainfall": 24, "river_discharge": 3}
+}

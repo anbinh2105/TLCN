@@ -241,6 +241,11 @@ def configure_local_spark_environment() -> None:
 def create_spark_session(
     app_name: str = "cantho-flood-silver",
     master: str | None = None,
+    *,
+    weather_a2_test: bool = False,
+    weather_a2_environment: str | None = None,
+    weather_a2_target: str | None = None,
+    weather_a2_scenario: str | None = None,
 ) -> SparkSession:
     """
     Create SparkSession for Windows Local or Docker Standalone.
@@ -268,6 +273,18 @@ def create_spark_session(
 
     protocol = "https" if MINIO_SECURE else "http"
     minio_url = f"{protocol}://{MINIO_ENDPOINT}"
+
+    weather_a2_test_active = (
+        weather_a2_test
+        and weather_a2_environment == "test"
+        and weather_a2_target == "lakehouse.silver.weather_incremental_test"
+        and weather_a2_scenario == "no_op"
+    )
+    if weather_a2_test and not weather_a2_test_active:
+        raise ValueError(
+            "Weather A2 TEST S3A provider requires exact test environment, "
+            "target and no_op scenario."
+        )
 
     builder = SparkSession.builder.appName(app_name)
 
@@ -331,19 +348,6 @@ def create_spark_session(
             minio_url,
         )
         .config(
-            "spark.hadoop.fs.s3a.access.key",
-            MINIO_ACCESS_KEY,
-        )
-        .config(
-            "spark.hadoop.fs.s3a.secret.key",
-            MINIO_SECRET_KEY,
-        )
-        .config(
-            "spark.hadoop.fs.s3a.aws.credentials.provider",
-            "org.apache.hadoop.fs.s3a."
-            "SimpleAWSCredentialsProvider",
-        )
-        .config(
             "spark.hadoop.fs.s3a.path.style.access",
             "true",
         )
@@ -356,6 +360,29 @@ def create_spark_session(
             "org.apache.hadoop.fs.s3a.S3AFileSystem",
         )
     )
+
+    if weather_a2_test_active:
+        builder = (
+            builder
+            .config(
+                "spark.hadoop.fs.s3a.aws.credentials.provider",
+                "weather.a2.s3a.WeatherA2FileCredentialsProvider",
+            )
+            .config(
+                "spark.hadoop.fs.s3a.weather.a2.credentials.file",
+                "/run/secrets/minio_weather_a2.json",
+            )
+        )
+    else:
+        builder = (
+            builder
+            .config("spark.hadoop.fs.s3a.access.key", MINIO_ACCESS_KEY)
+            .config("spark.hadoop.fs.s3a.secret.key", MINIO_SECRET_KEY)
+            .config(
+                "spark.hadoop.fs.s3a.aws.credentials.provider",
+                "org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider",
+            )
+        )
 
     spark = builder.getOrCreate()
 

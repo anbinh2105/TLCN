@@ -1,0 +1,75 @@
+{
+  "version": "nifi-open-meteo-dynamic-v1",
+  "bucket": "flood-lakehouse",
+  "prefixes": [
+    "bronze/nifi_mvp/open_meteo/forecast/",
+    "bronze/nifi_mvp/open_meteo/flood/"
+  ],
+  "contracts": {
+    "silver": "nifi-open-meteo-dynamic-silver-v1",
+    "gold": "nifi-open-meteo-dynamic-gold-versions-v1"
+  },
+  "targets": {
+    "weather": {
+      "table": "lakehouse.silver.weather_forecast",
+      "uuid": "9f710319-8eb2-4011-b5cd-06c7f602159b",
+      "location": "s3a://flood-lakehouse/warehouse/silver/weather_forecast"
+    },
+    "rainfall": {
+      "table": "lakehouse.silver.rainfall_forecast",
+      "uuid": "145feeb2-da9c-484b-aeff-bbe644713e9a",
+      "location": "s3a://flood-lakehouse/warehouse/silver/rainfall_forecast"
+    },
+    "river_discharge": {
+      "table": "lakehouse.silver.river_discharge_forecast",
+      "uuid": "680dbee0-afac-408f-9c6e-be695b0aba1d",
+      "location": "s3a://flood-lakehouse/warehouse/silver/river_discharge_forecast"
+    },
+    "hourly": {
+      "table": "lakehouse.gold.hourly_weather_forecast",
+      "uuid": "f616caf1-1e75-4872-8a6c-eff99291cdca",
+      "location": "s3a://flood-lakehouse/warehouse/gold/hourly_weather_forecast"
+    },
+    "daily": {
+      "table": "lakehouse.gold.daily_river_discharge_forecast",
+      "uuid": "c287438b-5450-465f-84c5-24b417a76890",
+      "location": "s3a://flood-lakehouse/warehouse/gold/daily_river_discharge_forecast"
+    }
+  },
+  "limits": {
+    "listing_pages": 16,
+    "scanned_objects": 200,
+    "page_size": 50,
+    "selected_objects": 4,
+    "object_bytes": 65536,
+    "batch_bytes": 262144,
+    "hourly_points": 72,
+    "daily_points": 7,
+    "discovery_hours": 48,
+    "snapshot_count": 64,
+    "data_files": 128,
+    "table_scan_bytes": 67108864,
+    "ledger_batches": 256
+  },
+  "location_id": "CAN_THO_URBAN_CENTER",
+  "mapping_status": "PENDING_VERIFICATION",
+  "grids": {
+    "forecast": [
+      10.017574,
+      105.76182
+    ],
+    "flood": [
+      10.025002,
+      105.775024
+    ]
+  },
+  "legacy_keys": [
+    "bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_1823f9d7-b1ae-4cef-95dd-9d00b9f8600d.json",
+    "bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_8b9dffed-c5e0-43af-9f29-9fb27da4b46f.json",
+    "bronze/nifi_mvp/open_meteo/flood/ingest_date=2026-12-11/flood_654dd270-2189-4fab-bc93-eae163d3b92b.json"
+  ],
+  "legacy_hashes": null,
+  "gold_selection": "per-fetch-version-v1",
+  "absolute_tolerance": 1e-06,
+  "state_root": "/opt/airflow/nifi-state"
+}

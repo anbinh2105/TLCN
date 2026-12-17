@@ -1,0 +1,124 @@
+{
+  "contract_version": "gold-forecast-bounded-v1",
+  "schema_reference": "nifi_open_meteo_to_gold:exact-schemas-v1",
+  "inputs": {
+    "weather": {
+      "table": "lakehouse.silver.weather_forecast",
+      "uuid": "9f710319-8eb2-4011-b5cd-06c7f602159b",
+      "snapshot_id": "3312097789679189811",
+      "metadata_location": "s3a://flood-lakehouse/warehouse/silver/weather_forecast/metadata/00001-86ab04b5-985c-4855-b3f0-552d78c2bc5b.metadata.json",
+      "location": "s3a://flood-lakehouse/warehouse/silver/weather_forecast",
+      "rows": 48,
+      "fetches": [
+        {
+          "source_file": "s3a://flood-lakehouse/bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_1823f9d7-b1ae-4cef-95dd-9d00b9f8600d.json",
+          "fetch_id": "1823f9d7-b1ae-4cef-95dd-9d00b9f8600d"
+        },
+        {
+          "source_file": "s3a://flood-lakehouse/bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_8b9dffed-c5e0-43af-9f29-9fb27da4b46f.json",
+          "fetch_id": "8b9dffed-c5e0-43af-9f29-9fb27da4b46f"
+        }
+      ]
+    },
+    "rainfall": {
+      "table": "lakehouse.silver.rainfall_forecast",
+      "uuid": "145feeb2-da9c-484b-aeff-bbe644713e9a",
+      "snapshot_id": "7824325524451382331",
+      "metadata_location": "s3a://flood-lakehouse/warehouse/silver/rainfall_forecast/metadata/00001-7f62b68a-213e-498f-9ea1-ab959045c493.metadata.json",
+      "location": "s3a://flood-lakehouse/warehouse/silver/rainfall_forecast",
+      "rows": 48,
+      "fetches": [
+        {
+          "source_file": "s3a://flood-lakehouse/bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_1823f9d7-b1ae-4cef-95dd-9d00b9f8600d.json",
+          "fetch_id": "1823f9d7-b1ae-4cef-95dd-9d00b9f8600d"
+        },
+        {
+          "source_file": "s3a://flood-lakehouse/bronze/nifi_mvp/open_meteo/forecast/ingest_date=2026-12-11/forecast_8b9dffed-c5e0-43af-9f29-9fb27da4b46f.json",
+          "fetch_id": "8b9dffed-c5e0-43af-9f29-9fb27da4b46f"
+        }
+      ]
+    },
+    "river_discharge": {
+      "table": "lakehouse.silver.river_discharge_forecast",
+      "uuid": "680dbee0-afac-408f-9c6e-be695b0aba1d",
+      "snapshot_id": "4777431788486161751",
+      "metadata_location": "s3a://flood-lakehouse/warehouse/silver/river_discharge_forecast/metadata/00001-08b545ea-f351-4044-a11c-54f1839d96c4.metadata.json",
+      "location": "s3a://flood-lakehouse/warehouse/silver/river_discharge_forecast",
+      "rows": 3,
+      "fetches": [
+        {
+          "source_file": "s3a://flood-lakehouse/bronze/nifi_mvp/open_meteo/flood/ingest_date=2026-12-11/flood_654dd270-2189-4fab-bc93-eae163d3b92b.json",
+          "fetch_id": "654dd270-2189-4fab-bc93-eae163d3b92b"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "hourly": {
+      "table": "lakehouse.gold.hourly_weather_forecast",
+      "location": "s3a://flood-lakehouse/warehouse/gold/hourly_weather_forecast",
+      "rows": 24
+    },
+    "daily": {
+      "table": "lakehouse.gold.daily_river_discharge_forecast",
+      "location": "s3a://flood-lakehouse/warehouse/gold/daily_river_discharge_forecast",
+      "rows": 3
+    }
+  },
+  "selection_rule": "equivalent-payload-lexicographic-v1",
+  "expected_selected_fetch_id": "1823f9d7-b1ae-4cef-95dd-9d00b9f8600d",
+  "source_contract": {
+    "provider": "open_meteo",
+    "data_type": "FORECAST",
+    "location_id": "CAN_THO_URBAN_CENTER",
+    "mapping_status": "PENDING_VERIFICATION",
+    "hourly_grid": [
+      10.017574,
+      105.76182
+    ],
+    "daily_grid": [
+      10.025002,
+      105.775024
+    ],
+    "hourly_timezone": "Asia/Ho_Chi_Minh",
+    "hourly_offset": 25200,
+    "daily_timezone": "GMT",
+    "daily_offset": 0,
+    "ingest_date": "2026-12-11",
+    "local_hours": [
+      "2026-12-11T00:00",
+      "2026-12-11T01:00",
+      "2026-12-11T02:00",
+      "2026-12-11T03:00",
+      "2026-12-11T04:00",
+      "2026-12-11T05:00",
+      "2026-12-11T06:00",
+      "2026-12-11T07:00",
+      "2026-12-11T08:00",
+      "2026-12-11T09:00",
+      "2026-12-11T10:00",
+      "2026-12-11T11:00",
+      "2026-12-11T12:00",
+      "2026-12-11T13:00",
+      "2026-12-11T14:00",
+      "2026-12-11T15:00",
+      "2026-12-11T16:00",
+      "2026-12-11T17:00",
+      "2026-12-11T18:00",
+      "2026-12-11T19:00",
+      "2026-12-11T20:00",
+      "2026-12-11T21:00",
+      "2026-12-11T22:00",
+      "2026-12-11T23:00"
+    ],
+    "utc_start": "2026-12-10T17:00:00",
+    "utc_end": "2026-12-11T16:00:00",
+    "daily_values": {
+      "2026-12-10": 5901.01,
+      "2026-12-11": 5532.5,
+      "2026-12-12": 5235.01
+    },
+    "rainfall_total_mm": 0.4,
+    "absolute_tolerance": 1e-06
+  }
+}

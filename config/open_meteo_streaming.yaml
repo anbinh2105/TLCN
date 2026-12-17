@@ -1,0 +1,106 @@
+schema_version: 1
+provider: OPEN_METEO
+data_type: FORECAST
+location:
+  location_id: CAN_THO_URBAN_CENTER
+  requested_latitude: 10.027
+  requested_longitude: 105.769
+  grid_selection: nearest
+  mapping_status: PENDING_VERIFICATION
+
+forecast:
+  endpoint: https://api.open-meteo.com/v1/forecast
+  parameters:
+    latitude: 10.027
+    longitude: 105.769
+    hourly:
+      - temperature_2m
+      - relative_humidity_2m
+      - pressure_msl
+      - wind_speed_10m
+      - wind_direction_10m
+      - rain
+    temperature_unit: celsius
+    wind_speed_unit: ms
+    precipitation_unit: mm
+    timezone: Asia/Ho_Chi_Minh
+    forecast_days: 1
+    past_days: 0
+    cell_selection: nearest
+    models: best_match
+    timeformat: iso8601
+  polling_interval_seconds: 900
+  startup_fetch: true
+  manual_one_shot: true
+  expected_weather_events: 24
+  expected_rainfall_events: 24
+  mapping:
+    temperature_2m: temperature
+    relative_humidity_2m: humidity
+    pressure_msl: pressure
+    wind_speed_10m: wind_speed
+    wind_direction_10m: wind_direction
+    rain: rain
+
+flood:
+  endpoint: https://flood-api.open-meteo.com/v1/flood
+  parameters:
+    latitude: 10.027
+    longitude: 105.769
+    daily:
+      - river_discharge
+    forecast_days: 3
+    past_days: 0
+    timezone: GMT
+    cell_selection: nearest
+    ensemble: false
+    timeformat: iso8601
+  polling_interval_seconds: 21600
+  startup_fetch: true
+  manual_one_shot: true
+  expected_events: 3
+
+http:
+  connect_timeout_seconds: 5
+  read_timeout_seconds: 20
+  max_attempts_per_poll: 3
+  retry_delays_seconds: [5, 15]
+  retry_jitter_enabled: true
+  respect_retry_after: true
+  paid_fallback_enabled: false
+  missed_poll_catchup_enabled: false
+
+budget:
+  timezone: UTC
+  forecast_daily_attempt_limit: 150
+  flood_daily_attempt_limit: 20
+  combined_daily_attempt_limit: 170
+  persistent_budget_required: true
+  count_startup_attempts: true
+  count_manual_attempts: true
+  count_retry_attempts: true
+
+kafka:
+  host_bootstrap_server: 127.0.0.1:9092
+  docker_bootstrap_server: kafka:29092
+  topics:
+    weather: hydrology.weather.raw
+    rainfall: hydrology.rainfall.raw
+    river_discharge: hydrology.river_discharge.raw
+  topic_provisioning:
+    partitions: 1
+    replication_factor: 1
+    min_insync_replicas: 1
+    retention_ms: 604800000
+    retention_bytes: -1
+    cleanup_policy: delete
+    segment_bytes: 1073741824
+    auto_create_topics: false
+  publisher:
+    acks: all
+    idempotence_required_if_supported: true
+
+durable_state:
+  path: var/state/open_meteo/producer.sqlite3
+  durable_outbox_required: true
+  preserve_serialized_event_on_retry: true
