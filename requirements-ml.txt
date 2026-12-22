@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+statsmodels
+scikit-learn
+jupyterlab
+ipykernel
+openpyxl
+mlflow==3.18.0
+streamlit==1.67.0

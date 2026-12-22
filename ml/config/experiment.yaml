@@ -1,0 +1,268 @@
+# Authoritative ML V1 design. Schema v2; legacy runners must be migrated before use.
+schema_version: 2
+project: TLCN ML V1
+experiment_id: ml_v1_tide_2021_2025
+
+experiments:
+  ml_v1_tide_2021_2025:
+    active: true
+    execution_status: blocked_pending_runner_migration
+    inputs: [water_level, time_cycles, rainfall, discharge, weather, tide]
+    train_target_years: [2021, 2022, 2023]
+    validation_target_years: [2024]
+    test_target_years: [2025]
+    test_is_partial: false
+
+problem:
+  study_title: Dự đoán nguy cơ ngập lụt tại khu vực trung tâm Cần Thơ
+  task: water_level_forecasting
+  type: multi_horizon_regression
+  location_id: CAN_THO_URBAN_CENTER
+  target:
+    column: water_level_mean
+    usable_flag: water_level_usable
+    require_usable_true: true
+    require_non_null: true
+    require_finite_numeric: true
+    interpolation: prohibited
+    imputation: prohibited
+  forecast_origin: t
+  forecast_origin_semantics: start_of_hour
+  horizons_hours: [1, 3, 6]
+  target_time_rule: forecast_origin_plus_horizon
+  sample_key: [location_id, forecast_origin, horizon_hours]
+
+time:
+  frequency: hourly
+  business_timezone: Asia/Ho_Chi_Minh
+  timestamp_interpretation: notebook_01_gold_contract_convention_selected_for_experiment
+  physical_int96_writer_semantics_independently_verified: false
+  normalization_policy: >-
+    Normalize Gold hour_start exactly once using the existing contract-matching
+    convention. Do not convert already-normalized feature/split timestamps again.
+    Contract matching does not independently establish the physical INT96 writer semantics.
+  observed_feature_cutoff: t-1h
+  calendar_features: deterministic_known_at_forecast_origin
+
+splitting:
+  method: chronological_by_target_timestamp
+  assignment_column: target_time
+  interval_semantics: half_open_business_time
+  intervals:
+    train:
+      start_inclusive: "2021-01-01T00:00:00+07:00"
+      end_exclusive: "2024-01-01T00:00:00+07:00"
+    validation:
+      start_inclusive: "2024-01-01T00:00:00+07:00"
+      end_exclusive: "2025-01-01T00:00:00+07:00"
+    test:
+      start_inclusive: "2025-01-01T00:00:00+07:00"
+      end_exclusive: "2026-01-01T00:00:00+07:00"
+  boundary_rule: >-
+    Assign each horizon sample to the unique interval containing target_time=t+h.
+    An origin in the previous calendar partition is allowed; its target belongs
+    only to the target interval. Never label a sample by forecast_origin year.
+  history_before_2021: allowed_for_features_only_when_available_at_origin
+  historical_context_across_split_boundary: allowed_if_available_before_origin
+  targets_before_2021: excluded
+  targets_in_2026_or_later: excluded
+  drop_sample_for_missing_tide: false
+
+features:
+  status: feature_sets_confirmed
+  candidate_selection_scope: train_2021_2023_only
+  candidate_selection_excludes: [validation, test]
+  final_manifest_status: confirmed_for_ml_v1_comparison
+  manifest: ml/reports/feature_selection/selected_features.yaml
+  shared_sets_across_horizons: true
+  feature_order: authoritative_in_manifest_columns
+  legacy_manifest: ml/reports/feature_selection/history/selected_features_legacy_before_ml_v1_step5b.yaml
+  legacy_manifest_usage: historical_only_not_authoritative_for_this_experiment
+  validity:
+    require_corresponding_usable_true: true
+    require_finite_numeric: true
+    invalid_source_value: missing_feature
+    raw_missing_values: preserve_until_train_fitted_preprocessing
+  temporal_rules:
+    lag_alignment: exact_location_and_source_timestamp
+    rolling_alignment: real_hourly_timestamps
+    latest_observed_source_time: t-1h
+    future_observations: prohibited
+    own_target_as_predictor: prohibited
+    centered_rolling: prohibited
+  # Existing builder grids, not selected features or official feature order.
+  existing_candidate_grid:
+    status: reference_only_recheck_on_train
+    hourly_lag_hours: [1, 2, 3, 6, 12, 24, 48, 72]
+    rolling_window_hours: [3, 6, 12, 24]
+    discharge_lag_days: [1, 2, 3, 7]
+  nesting:
+    minimal_strict_subset_of_core: true
+    core_strict_subset_of_extended: true
+  sets:
+    minimal:
+      status: confirmed
+      count: 9
+      manifest_key: minimal
+      groups: [water_level_history, time_cycles]
+    core:
+      status: confirmed
+      count: 19
+      manifest_key: core
+      inherits: minimal
+      additional_groups: [rainfall, discharge, weather, tide]
+    extended:
+      status: confirmed
+      count: 26
+      manifest_key: extended
+      inherits: core
+      additional_groups: [additional_water_level_lag_rolling, additional_tide_lag_rolling]
+  tide:
+    value_column: tide_height_m
+    usable_flag: tide_usable
+    allowed_quality_flags: [OBSERVED, RECOVERED]
+    require_usable_true: true
+    require_finite_numeric: true
+    invalid_or_unavailable_value: missing_feature
+    drop_target_sample_when_missing: false
+    preserve_metadata:
+      - tide_quality_flag
+      - tide_is_recovered
+      - tide_recovery_method
+      - tide_present
+      - tide_usable
+    provenance:
+      preserve_source_timestamp_per_lag_or_rolling_window: true
+      preserve_source_file_if_available_upstream: true
+      available_at_status: not_fully_verified
+      recovered_implies_available_at_origin: false
+      limitation: >-
+        Quality/RECOVERED flags describe value handling, not publication time.
+        Gold has no verified available_at for Tide. Retain recovery/source
+        metadata; document assumed availability without asserting a live-data guarantee.
+  discharge:
+    value_column: discharge_m3s
+    usable_flag: discharge_usable
+    source_temporal_grain: DAILY
+    alignment_method: DAILY_EXPANDED
+    is_hourly_observation: false
+    availability_rule: source_date_strictly_before_local_date_of_forecast_origin
+    fallback_assumption: value_for_day_D_available_no_earlier_than_next_local_day
+    publication_metadata_status: unverified
+    recheck_during_feature_builder_migration: true
+    preserve_source_date_and_age: true
+    limitation: >-
+      DAILY_EXPANDED copies are not independent hourly observations. Prefer a
+      documented publication timestamp when available; the next-day rule is an
+      explicit exploratory assumption, not proof of operational availability.
+
+training:
+  algorithms: [random_forest, xgboost, svr, mlp, lstm]
+  expected_base_configurations: 45
+  matrix_definition: five_algorithms_times_three_feature_sets_times_three_horizons
+  count_excludes: [baselines, hyperparameter_tuning, repeated_seeds]
+  fit_on: train_only
+  hyperparameters: pending_validation_protocol
+  execution_status: blocked_pending_runner_migration
+
+baselines:
+  methods: [persistence, seasonal_naive_24h]
+  persistence_formula: y_hat(t+h)=y(t-1h)
+  seasonal_naive_24h_formula: y_hat(t+h)=y(t+h-24h)
+  alignment: exact_source_timestamp
+  missing_source: prediction_unavailable_report_coverage
+  default_split: validation
+
+preprocessing:
+  fit_on: train_only
+  fit_on_validation_or_test: prohibited
+  target_imputation: prohibited
+  rf:
+    policy: train_fitted_median_imputation_and_missing_indicators
+    implementation_status: reusable_verified_pipeline_requires_new_train_fit
+  xgboost:
+    policy: algorithm_appropriate_missing_handling
+    candidate_implementation: native_nan_plus_missing_indicators
+    final_policy_status: pending_verification
+  svr:
+    policy: train_fitted_imputation_missing_indicators_and_scaling
+  mlp:
+    policy: train_fitted_imputation_missing_indicators_and_scaling
+  lstm:
+    policy: chronological_sequences_train_fitted_normalization_and_missing_masks
+    sequence_window_hours_status: pending_decision
+    sequence_missingness_policy: pending_decision
+    static_and_sequence_input_contract: pending_decision
+    cross_algorithm_information_alignment: pending_verification
+
+evaluation:
+  selection_split: validation
+  selection_target_years: [2024]
+  selection_includes: [feature_set, algorithm, hyperparameters]
+  initial_candidate_feature_definitions_from: train_2021_2023_only
+  metrics: [mae, rmse, r2, nse]
+  temporal_stability: required
+  paired:
+    same_sample_keys_required: true
+    same_target_required: true
+    key: [location_id, forecast_origin, horizon_hours]
+    cohort_policy: pending_definition_before_comparison
+  report_prediction_coverage: true
+  report_feature_and_sequence_missingness: true
+  select_separately_per_horizon: true
+  baseline_can_be_final_method: true
+  test_access:
+    default: denied
+    selection_or_tuning_on_test: prohibited
+    evaluation_requires_verified_lock: true
+    lock_helper: ml/src/common.py::require_split_access
+    lock_manifest_path: ml/config/test_lock.json
+    lock_manifest_schema_version: 1
+    lock_manifest_created: false
+    preprocessing_checks: train_validation_only
+  test_exposure:
+    year: 2025
+    previously_used: true
+    limitation: >-
+      Year 2025 was already examined in historical EDA, used as Primary
+      Validation and as Tide-comparison Test. It is not a previously unseen
+      holdout. Disclose this history, freeze the new configuration before final
+      evaluation, and do not tune the new experiment using Test results.
+
+inference:
+  implementation_status: pending
+  entrypoint: ml/src/predict.py
+  reuse_training_feature_definitions_and_order: true
+  reuse_saved_train_fitted_preprocessing: true
+  outputs: [model_artifacts, preprocessing_artifacts, feature_manifest, metadata,
+            validation_predictions, test_predictions_after_lock, metrics, paired_comparisons]
+
+data_checks:
+  expected_dataset: ml/data/gold/ml_hourly_parquet/
+  gold_contract: config/gold_hourly_hydrology_contract.yaml
+  ml_source_contract: contracts/ml_hourly/data_contract.yaml
+  audit_report: ml/reports/audit/water_level_tide_quality_audit_v1.md
+  observed_location: CAN_THO_URBAN_CENTER
+  source_rows_in_existing_handoff: 73656
+  source_columns_in_existing_handoff: 44
+  source_snapshot_id_in_handoff: "2528388719354325991"
+  handoff_provenance: TV1_exported_Gold_Parquet_as_official_ML_source
+  old_reports_and_notebooks: historical_evidence_not_new_train_feature_selection
+  new_sample_counts: pending_quality_and_feature_audit
+
+migration:
+  execution_ready: false
+  legacy_branch_aliases: prohibited
+  runner_status: not_compatible_do_not_run
+  warning: >-
+    This schema is the target design, not a migrated pipeline. Old branch names
+    have no configuration alias. Some old Spark entrypoints do not read this
+    YAML and therefore cannot be made safe by configuration alone. Do not run
+    them until their configuration, Tide gates, manifests and paths are migrated.
+  pending_decisions:
+    - rolling_missingness_thresholds_after_train_quality_review
+    - lstm_window_missingness_static_inputs_and_coverage
+    - source_availability_for_tide_and_daily_discharge
+    - tuning_budget_seeds_and_validation_stability_protocol
+    - paired_cohort_policy_across_tabular_models_lstm_and_baselines
+    - final_test_evaluation_roster_and_model_refit_policy_before_lock

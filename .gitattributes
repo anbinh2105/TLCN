@@ -1,0 +1,2 @@
+# Preserve exact ML source and frozen artifact bytes
+ml/** -text

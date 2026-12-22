@@ -82,3 +82,9 @@ compose.yaml
 # Local credential-bearing test
 /test_minio.py
 
+
+# TLCN integrated ML local artifacts
+/.venv-ml/
+/scripts/streaming/tests/build/
+/ml/data/
+/ml/outputs/

@@ -1,0 +1,1 @@
+{"payload":{"byte_count":149,"schema_name":"tlcn.validation_cell_log","schema_version":1,"text":"BLOCKED: ContractError: Handoff model artifact inventory mismatch\n\nContractError: Pinned Docker Validation inference worker failed; see stderr above\n"},"sha256":"3541de8f7ca944137e63bf27f1d1548ef448a295663d2657ef85d8349e0b08c9"}
